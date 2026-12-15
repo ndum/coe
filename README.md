@@ -1,6 +1,6 @@
 # CoE
 
-The pages of the course are published at https://ndum.github.io/coe/.
+The pages of the course are published at https://coe.ndum.ch/.
 
 Cloud of Everything (CoE) is a hands-on course on AWS for computer science students at Swiss higher vocational schools (HF) in the focus platform engineering. Its site is called *HFI - Cloud of Everything (CoE)*. The course is written in German and English.
 

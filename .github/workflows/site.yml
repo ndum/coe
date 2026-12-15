@@ -42,7 +42,7 @@ jobs:
         if: github.event.action != 'closed'
         env:
           ASTRO_TELEMETRY_DISABLED: "1"
-          SITE_BASE: /coe/pr-preview/pr-${{ github.event.pull_request.number }}/
+          SITE_BASE: /pr-preview/pr-${{ github.event.pull_request.number }}/
           # The checkout is the merge commit of GitHub, the footer names the head of the branch instead
           SITE_COMMIT: ${{ github.event.pull_request.head.sha }}
         run: pnpm --filter ./site run build
@@ -51,7 +51,7 @@ jobs:
           source-dir: site/dist
           preview-branch: gh-pages
           umbrella-dir: pr-preview
-          pages-base-url: ndum.github.io/coe
+          pages-base-url: coe.ndum.ch
           action: auto
 
   deploy:

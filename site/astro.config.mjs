@@ -39,10 +39,10 @@ const sidebar = PARTS.filter(({ directory }) => existsSync(new URL(`${directory}
 }));
 
 export default defineConfig({
-  // GitHub Pages of the repository, under github.io until the own domain follows
-  site: 'https://ndum.github.io',
-  // The site lives under /coe/, pull request previews are built under a path of their own
-  base: process.env.SITE_BASE ?? '/coe/',
+  // GitHub Pages of the repository with its own domain
+  site: 'https://coe.ndum.ch',
+  // The site lives at the root of the domain, pull request previews are built under a path of their own
+  base: process.env.SITE_BASE ?? '/',
   trailingSlash: 'always',
 
   markdown: {
