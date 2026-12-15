@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 612" role="img" aria-labelledby="project-c-architecture-de-title project-c-architecture-de-desc">
+<title id="project-c-architecture-de-title">Die Anmeldung mit Funktionen ohne Server</title>
+<desc id="project-c-architecture-de-desc">Oben stehen die Familien und das Ferienpass-Team mit ihren Browsern und der Lastgenerator load.py. Sie erreichen die HTTP API coe-abc-registration über HTTPS. Ihre Stage $default lässt 15 Anfragen pro Sekunde mit einem Burst von 6 durch und antwortet darüber mit 429. Darunter liegt Lambda ohne VPC. Die API ruft den Alias live auf, der auf eine Version der Funktion web zeigt. web liefert Seiten und API und reserviert sechs Umgebungen. Darunter stehen drei weitere Funktionen. confirm holt die Bestätigungen in höchstens zwei Umgebungen aus der Queue. report schreibt den Tagesbericht, wenn der Scheduler die Funktion jeden Morgen um 6.00 Uhr in Europe/Zurich aufruft. stats zählt als Erweiterung die neuen Einträge des Tageslogs aus dem Stream der Tabelle. Gestrichelt stehen die beiden anderen Erweiterungen, die State Machine der Warteliste in Step Functions und der Canary, für den der Alias einen Teil der Aufrufe an eine zweite Version gibt. Rechts liegt, was die Funktionen über die öffentlichen Endpunkte von AWS erreichen. Das sind der private Bucket coe-abc-registration-&lt;Konto&gt; mit Frontend, Kursen, Bestätigungen und Berichten, die Tabelle coe-abc-registration mit PITR und TTL, die Queue coe-abc-registration mit ihrer Dead-Letter-Queue nach drei Versuchen, Secrets Manager mit dem Passwort des Teams, EventBridge Scheduler, SNS für Alarme und Bericht, CloudWatch mit vier Alarmen, Dashboard und Logs und der State im Bucket coe-abc-tfstate-&lt;Konto&gt;. Achte darauf, dass kein Bucket öffentlich ist und die API nur den Alias aufruft.</desc>
+<defs><marker id="project-c-architecture-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="project-c-architecture-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="1040" height="612" rx="14"/>
+<rect class="d-shadow" x="200" y="17.5" width="272" height="48" rx="10"/>
+<rect class="d-tile" x="200" y="16" width="272" height="48" rx="10"/>
+<g class="d-icon" transform="translate(212 31) scale(0.75)"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></g>
+<text class="d-title" x="240" y="37" text-anchor="start">Familien und Team</text>
+<text class="d-sub" x="240" y="53" text-anchor="start">Browser und load.py</text>
+<path class="d-arrow" d="M 336 64 L 336 90" marker-end="url(#project-c-architecture-de-head)"/>
+<rect class="d-shadow" x="32" y="93.5" width="624" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="32" y="92" width="624" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(44 109) scale(0.75)"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></g>
+<text class="d-title" x="72" y="115" text-anchor="start">HTTP API coe-abc-registration</text>
+<text class="d-sub" x="72" y="131" text-anchor="start">HTTPS, die Stage lässt 15 pro Sekunde durch, Burst 6, darüber 429</text>
+<rect class="d-band d-band-2" x="16" y="164" width="656" height="432" rx="12"/>
+<text class="d-label d-label-blue" x="32" y="188" text-anchor="start">LAMBDA OHNE VPC</text>
+<text class="d-meta" x="32" y="212" text-anchor="start">zusammen 10 reservierte Umgebungen</text>
+<path class="d-arrow d-arrow-accent" d="M 336 144 L 336 226" marker-end="url(#project-c-architecture-de-head-accent)"/>
+<rect class="d-shadow" x="232" y="229.5" width="208" height="48" rx="10"/>
+<rect class="d-tile d-tile-accent" x="232" y="228" width="208" height="48" rx="10"/>
+<text class="d-title" x="336" y="249" text-anchor="middle">Alias live</text>
+<text class="d-sub" x="336" y="265" text-anchor="middle">zeigt auf eine Version von web</text>
+<path class="d-arrow d-arrow-accent" d="M 336 276 L 336 298" marker-end="url(#project-c-architecture-de-head-accent)"/>
+<rect class="d-shadow" x="232" y="301.5" width="208" height="48" rx="10"/>
+<rect class="d-tile d-tile-accent" x="232" y="300" width="208" height="48" rx="10"/>
+<text class="d-title" x="336" y="321" text-anchor="middle">web</text>
+<text class="d-sub" x="336" y="337" text-anchor="middle">Seiten und API, 6 Umgebungen</text>
+<rect class="d-strip" x="40" y="368" width="192" height="28" rx="8"/>
+<text class="d-sub" x="136" y="386" text-anchor="middle">aus der Queue, je 10</text>
+<path class="d-arrow" d="M 136 396 L 136 418" marker-end="url(#project-c-architecture-de-head)"/>
+<rect class="d-shadow" x="40" y="421.5" width="192" height="48" rx="10"/>
+<rect class="d-tile" x="40" y="420" width="192" height="48" rx="10"/>
+<text class="d-title" x="136" y="441" text-anchor="middle">confirm</text>
+<text class="d-sub" x="136" y="457" text-anchor="middle">Bestätigungen, 2</text>
+<rect class="d-strip" x="248" y="368" width="192" height="28" rx="8"/>
+<text class="d-sub" x="344" y="386" text-anchor="middle">Scheduler 6.00 Uhr</text>
+<path class="d-arrow" d="M 344 396 L 344 418" marker-end="url(#project-c-architecture-de-head)"/>
+<rect class="d-shadow" x="248" y="421.5" width="192" height="48" rx="10"/>
+<rect class="d-tile" x="248" y="420" width="192" height="48" rx="10"/>
+<text class="d-title" x="344" y="441" text-anchor="middle">report</text>
+<text class="d-sub" x="344" y="457" text-anchor="middle">Tagesbericht, 1</text>
+<rect class="d-strip" x="456" y="368" width="192" height="28" rx="8"/>
+<text class="d-sub" x="552" y="386" text-anchor="middle">Stream, nur day#</text>
+<path class="d-arrow d-dashed" d="M 552 396 L 552 418" marker-end="url(#project-c-architecture-de-head)"/>
+<rect class="d-shadow" x="456" y="421.5" width="192" height="48" rx="10"/>
+<rect class="d-tile d-tile-violet" x="456" y="420" width="192" height="48" rx="10"/>
+<text class="d-title d-title-violet" x="552" y="441" text-anchor="middle">stats</text>
+<text class="d-sub" x="552" y="457" text-anchor="middle">Statistik, 1</text>
+<path class="d-line d-line-violet d-dashed" d="M 450 414 L 654 414 L 654 474 L 450 474 L 450 414"/>
+<path class="d-line d-line-violet d-dashed" d="M 34 494 L 336 494 L 336 554 L 34 554 L 34 494"/>
+<rect class="d-shadow" x="40" y="501.5" width="290" height="48" rx="10"/>
+<rect class="d-tile d-tile-violet" x="40" y="500" width="290" height="48" rx="10"/>
+<text class="d-title d-title-violet" x="185" y="521" text-anchor="middle">Warteliste</text>
+<text class="d-sub" x="185" y="537" text-anchor="middle">Step Functions mit Task-Token</text>
+<path class="d-line d-line-violet d-dashed" d="M 352 494 L 654 494 L 654 554 L 352 554 L 352 494"/>
+<rect class="d-shadow" x="358" y="501.5" width="290" height="48" rx="10"/>
+<rect class="d-tile d-tile-violet" x="358" y="500" width="290" height="48" rx="10"/>
+<text class="d-title d-title-violet" x="503" y="521" text-anchor="middle">Canary</text>
+<text class="d-sub" x="503" y="537" text-anchor="middle">live gibt 10 % an eine neue Version</text>
+<text class="d-meta" x="32" y="580" text-anchor="start">gestrichelt die Erweiterungen</text>
+<rect class="d-band d-band-3" x="688" y="164" width="336" height="432" rx="12"/>
+<text class="d-label d-label-violet" x="704" y="188" text-anchor="start">US-EAST-1</text>
+<text class="d-meta" x="704" y="212" text-anchor="start">über öffentliche Endpunkte von AWS</text>
+<rect class="d-shadow" x="704" y="223.5" width="304" height="40" rx="10"/>
+<rect class="d-tile" x="704" y="222" width="304" height="40" rx="10"/>
+<g class="d-icon" transform="translate(716 233) scale(0.75)"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h.01M11 14h6"/></g>
+<text class="d-title" x="744" y="239" text-anchor="start">Bucket coe-abc-registration-&lt;Konto&gt;</text>
+<text class="d-sub" x="744" y="255" text-anchor="start">S3 privat: Frontend, Kurse, Outbox, Berichte</text>
+<rect class="d-shadow" x="704" y="269.5" width="304" height="40" rx="10"/>
+<rect class="d-tile" x="704" y="268" width="304" height="40" rx="10"/>
+<g class="d-icon" transform="translate(716 279) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title" x="744" y="285" text-anchor="start">Tabelle coe-abc-registration</text>
+<text class="d-sub" x="744" y="301" text-anchor="start">DynamoDB mit PITR und TTL</text>
+<rect class="d-shadow" x="704" y="315.5" width="304" height="40" rx="10"/>
+<rect class="d-tile" x="704" y="314" width="304" height="40" rx="10"/>
+<g class="d-icon" transform="translate(716 325) scale(0.75)"><rect x="2.5" y="7" width="5" height="10" rx="1"/><rect x="9.5" y="7" width="5" height="10" rx="1"/><rect x="16.5" y="7" width="5" height="10" rx="1"/></g>
+<text class="d-title" x="744" y="331" text-anchor="start">Queue coe-abc-registration</text>
+<text class="d-sub" x="744" y="347" text-anchor="start">SQS, Dead-Letter-Queue nach 3 Versuchen</text>
+<rect class="d-shadow" x="704" y="361.5" width="304" height="40" rx="10"/>
+<rect class="d-tile" x="704" y="360" width="304" height="40" rx="10"/>
+<g class="d-icon" transform="translate(716 371) scale(0.75)"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h9M17.5 12v3.5M20.5 12v2.5"/></g>
+<text class="d-title" x="744" y="377" text-anchor="start">Secrets Manager</text>
+<text class="d-sub" x="744" y="393" text-anchor="start">Passwort des Teams</text>
+<rect class="d-shadow" x="704" y="407.5" width="304" height="40" rx="10"/>
+<rect class="d-tile" x="704" y="406" width="304" height="40" rx="10"/>
+<g class="d-icon" transform="translate(716 417) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<text class="d-title" x="744" y="423" text-anchor="start">EventBridge Scheduler</text>
+<text class="d-sub" x="744" y="439" text-anchor="start">täglich 6.00 Uhr in Europe/Zurich</text>
+<rect class="d-shadow" x="704" y="453.5" width="304" height="40" rx="10"/>
+<rect class="d-tile" x="704" y="452" width="304" height="40" rx="10"/>
+<g class="d-icon" transform="translate(716 463) scale(0.75)"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g>
+<text class="d-title" x="744" y="469" text-anchor="start">SNS</text>
+<text class="d-sub" x="744" y="485" text-anchor="start">Alarme und Tagesbericht</text>
+<rect class="d-shadow" x="704" y="499.5" width="304" height="40" rx="10"/>
+<rect class="d-tile" x="704" y="498" width="304" height="40" rx="10"/>
+<g class="d-icon" transform="translate(716 509) scale(0.75)"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/></g>
+<text class="d-title" x="744" y="515" text-anchor="start">CloudWatch</text>
+<text class="d-sub" x="744" y="531" text-anchor="start">vier Alarme, Dashboard, Logs 7 Tage</text>
+<rect class="d-shadow" x="704" y="545.5" width="304" height="40" rx="10"/>
+<rect class="d-tile" x="704" y="544" width="304" height="40" rx="10"/>
+<g class="d-icon" transform="translate(716 555) scale(0.75)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g>
+<text class="d-title" x="744" y="561" text-anchor="start">State in S3</text>
+<text class="d-code" x="744" y="577" text-anchor="start">coe-abc-tfstate-&lt;Konto&gt;</text>
+</svg>

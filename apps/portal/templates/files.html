@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block main %}
+  <h1>{{ t.files }}</h1>
+  {% if files %}
+    <table>
+      <tr><th>{{ t.file }}</th><th>{{ t.size }}</th></tr>
+      {% for file in files %}
+        <tr><td><a href="{{ url_for('download', name=file.name) }}">{{ file.name }}</a></td><td>{{ file.size | size }}</td></tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p>{{ t.no_files }}</p>
+  {% endif %}
+  <form method="post" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button>{{ t.upload }}</button>
+  </form>
+{% endblock %}

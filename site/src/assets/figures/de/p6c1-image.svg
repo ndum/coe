@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 424" role="img" aria-labelledby="p6c1-image-de-title p6c1-image-de-desc">
+<title id="p6c1-image-de-title">Vom Dockerfile über ECR zum Task</title>
+<desc id="p6c1-image-de-desc">Links steht CloudShell. Dort liegt das Dockerfile des Portals im Kursrepo unter apps/portal. Der Befehl docker build macht daraus das Image coe-abc-portal:1.0.0. Das Image besteht aus Schichten, von unten nach oben das Basis-Image python:3.14-slim, die Pakete aus requirements.txt, die Zertifikate von RDS und der Code des Portals. Obenauf liegen die Einstellungen, Benutzer 10001, Port 8080 und der Befehl gunicorn. In der Mitte nimmt das Repository coe-abc-portal in ECR das Image mit docker push an. Seine Tags sind unveränderlich. Jedes neue Image prüft ein Scan, alte Images räumt eine Lifecycle Policy weg. Rechts holt ein Task auf Fargate das Image über seine öffentliche Adresse und startet daraus einen Container. Achte darauf, dass in ECR nur Schichten landen, die das Repository noch nicht hat.</desc>
+<defs><marker id="p6c1-image-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p6c1-image-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="1056" height="424" rx="14"/>
+<rect class="d-band d-band-1" x="16" y="16" width="296" height="392" rx="12"/>
+<text class="d-label" x="32" y="40" text-anchor="start">CLOUDSHELL</text>
+<text class="d-meta" x="32" y="56" text-anchor="start">oder dein Laptop mit Docker</text>
+<rect class="d-shadow" x="40" y="73.5" width="248" height="52" rx="10"/>
+<rect class="d-tile" x="40" y="72" width="248" height="52" rx="10"/>
+<g class="d-icon" transform="translate(52 89) scale(0.75)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g>
+<text class="d-title" x="80" y="95" text-anchor="start">Dockerfile</text>
+<text class="d-code" x="80" y="111" text-anchor="start">coe/apps/portal</text>
+<path class="d-arrow" d="M 164 124 L 164 162" marker-end="url(#p6c1-image-de-head)"/>
+<text class="d-code" x="174" y="148" text-anchor="start">docker build</text>
+<rect class="d-band d-band-2" x="40" y="166" width="248" height="226" rx="12"/>
+<text class="d-label d-label-blue" x="54" y="188" text-anchor="start">IMAGE COE-ABC-PORTAL:1.0.0</text>
+<rect class="d-strip" x="54" y="200" width="220" height="30" rx="8"/>
+<text class="d-sub" x="164" y="219" text-anchor="middle">USER 10001, Port 8080, gunicorn</text>
+<rect class="d-strip" x="54" y="238" width="220" height="30" rx="8"/>
+<text class="d-sub" x="164" y="257" text-anchor="middle">Code des Portals</text>
+<rect class="d-strip" x="54" y="275" width="220" height="30" rx="8"/>
+<text class="d-sub" x="164" y="294" text-anchor="middle">Zertifikate von RDS</text>
+<rect class="d-strip" x="54" y="312" width="220" height="30" rx="8"/>
+<text class="d-sub" x="164" y="331" text-anchor="middle">Pakete aus requirements.txt</text>
+<rect class="d-strip" x="54" y="349" width="220" height="30" rx="8"/>
+<text class="d-sub" x="164" y="368" text-anchor="middle">Basis-Image python:3.14-slim</text>
+<path class="d-arrow d-arrow-accent" d="M 288 278 L 396 278" marker-end="url(#p6c1-image-de-head-accent)"/>
+<text class="d-code" x="356" y="268" text-anchor="middle">docker push</text>
+<rect class="d-band d-band-2" x="400" y="16" width="296" height="392" rx="12"/>
+<text class="d-label d-label-blue" x="416" y="40" text-anchor="start">AMAZON ECR</text>
+<text class="d-meta" x="416" y="56" text-anchor="start">privates Repository</text>
+<rect class="d-shadow" x="424" y="73.5" width="248" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="424" y="72" width="248" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(436 89) scale(0.75)"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-6 2-10.5 5"/></g>
+<text class="d-title" x="464" y="95" text-anchor="start">Repository coe-abc-portal</text>
+<text class="d-sub" x="464" y="111" text-anchor="start">Tags unveränderlich</text>
+<rect class="d-shadow" x="424" y="253.5" width="248" height="52" rx="10"/>
+<rect class="d-tile" x="424" y="252" width="248" height="52" rx="10"/>
+<g class="d-icon" transform="translate(436 269) scale(0.75)"><path d="M12 3 19 6v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/></g>
+<text class="d-title" x="464" y="275" text-anchor="start">Scan beim Push</text>
+<text class="d-sub" x="464" y="291" text-anchor="start">Befunde nach Schweregrad</text>
+<rect class="d-shadow" x="424" y="321.5" width="248" height="52" rx="10"/>
+<rect class="d-tile" x="424" y="320" width="248" height="52" rx="10"/>
+<g class="d-icon" transform="translate(436 337) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<text class="d-title" x="464" y="343" text-anchor="start">Lifecycle Policy</text>
+<text class="d-sub" x="464" y="359" text-anchor="start">höchstens fünf Images</text>
+<rect class="d-band d-band-1" x="424" y="140" width="248" height="96" rx="12"/>
+<text class="d-code" x="548" y="172" text-anchor="middle">sha256:fb1c2d3b…</text>
+<text class="d-code" x="548" y="194" text-anchor="middle">1.0.0</text>
+<text class="d-sub" x="548" y="216" text-anchor="middle">78.9 MB</text>
+<path class="d-arrow d-arrow-accent" d="M 696 278 L 740 278" marker-end="url(#p6c1-image-de-head-accent)"/>
+<text class="d-code" x="720" y="268" text-anchor="middle">pull</text>
+<rect class="d-band d-band-4" x="744" y="16" width="296" height="392" rx="12"/>
+<text class="d-label" x="760" y="40" text-anchor="start">AWS FARGATE</text>
+<text class="d-meta" x="760" y="56" text-anchor="start">im Subnetz public1</text>
+<rect class="d-shadow" x="768" y="253.5" width="248" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="768" y="252" width="248" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(780 269) scale(0.75)"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>
+<text class="d-title" x="808" y="275" text-anchor="start">Task</text>
+<text class="d-sub" x="808" y="291" text-anchor="start">Container aus dem Image</text>
+<rect class="d-shadow" x="768" y="321.5" width="248" height="52" rx="10"/>
+<rect class="d-tile" x="768" y="320" width="248" height="52" rx="10"/>
+<g class="d-icon" transform="translate(780 337) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g>
+<text class="d-title" x="808" y="343" text-anchor="start">öffentliche Adresse</text>
+<text class="d-sub" x="808" y="359" text-anchor="start">für den Pull ohne NAT</text>
+</svg>

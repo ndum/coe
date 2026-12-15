@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-labelledby="p7c1-audit-de-title p7c1-audit-de-desc">
+<title id="p7c1-audit-de-title">Logs mit Filter und Alarm, CloudTrail mit Trail</title>
+<desc id="p7c1-audit-de-desc">Oben liegt CloudWatch Logs. Die Tasks des Portals auf Fargate schreiben jede Anfrage als Zeile in die Log-Gruppe /ecs/coe-abc-portal, die ihre Ereignisse sieben Tage behält. Logs Insights fragt die Gruppe bei Bedarf ab. Ein Metrikfilter zählt jede Zeile mit einem Status 5xx in die Metrik ServerErrors. Sobald in einer Minute ein Fehler auftritt, geht der Alarm coe-abc-errors los und schickt eine Nachricht an das Topic coe-abc-alerts, das sie per Mail weitergibt. Unten liegt CloudTrail. Konsole, CLI und OpenTofu rufen die API von AWS auf. CloudTrail hält jeden Aufruf als Ereignis fest. Der Ereignisverlauf zeigt die Ereignisse der Verwaltung 90 Tage lang ohne Kosten. Der Trail coe-abc-trail gilt für beide Regionen und schreibt die Ereignisse alle paar Minuten als Dateien in den Bucket coe-abc-trail-&lt;Konto&gt;, verschlüsselt mit dem eigenen Schlüssel alias/coe-abc und mit Prüfsummen. Achte darauf, dass Logs zeigen, was eine Anwendung tut. Wer etwas am Konto ändert, zeigt CloudTrail.</desc>
+<defs><marker id="p7c1-audit-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p7c1-audit-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="1040" height="440" rx="14"/>
+<rect class="d-band d-band-2" x="16" y="16" width="1008" height="196" rx="12"/>
+<text class="d-label d-label-blue" x="32" y="40" text-anchor="start">CLOUDWATCH LOGS</text>
+<text class="d-meta" x="32" y="56" text-anchor="start">was das Portal tut</text>
+<rect class="d-shadow" x="32" y="69.5" width="208" height="52" rx="10"/>
+<rect class="d-tile" x="32" y="68" width="208" height="52" rx="10"/>
+<g class="d-icon" transform="translate(44 85) scale(0.75)"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>
+<text class="d-title" x="72" y="91" text-anchor="start">Portal auf Fargate</text>
+<text class="d-sub" x="72" y="107" text-anchor="start">eine Zeile pro Anfrage</text>
+<rect class="d-shadow" x="288" y="69.5" width="208" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="288" y="68" width="208" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(300 85) scale(0.75)"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></g>
+<text class="d-title" x="328" y="91" text-anchor="start">Log-Gruppe, 7 Tage</text>
+<text class="d-code" x="328" y="107" text-anchor="start">/ecs/coe-abc-portal</text>
+<rect class="d-shadow" x="544" y="69.5" width="208" height="52" rx="10"/>
+<rect class="d-tile" x="544" y="68" width="208" height="52" rx="10"/>
+<g class="d-icon" transform="translate(556 85) scale(0.75)"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/></g>
+<text class="d-title" x="584" y="91" text-anchor="start">Logs Insights</text>
+<text class="d-sub" x="584" y="107" text-anchor="start">Abfragen bei Bedarf</text>
+<rect class="d-shadow" x="288" y="145.5" width="208" height="52" rx="10"/>
+<rect class="d-tile" x="288" y="144" width="208" height="52" rx="10"/>
+<g class="d-icon" transform="translate(300 161) scale(0.75)"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6l2.3 1.8M17.5 16.2l2.3 1.8M4.2 18l2.3-1.8M17.5 7.8 19.8 6M2.5 12h3M18.5 12h3"/></g>
+<text class="d-title" x="328" y="167" text-anchor="start">Metrikfilter</text>
+<text class="d-sub" x="328" y="183" text-anchor="start">zählt Status 5xx</text>
+<rect class="d-shadow" x="544" y="145.5" width="208" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="544" y="144" width="208" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(556 161) scale(0.75)"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g>
+<text class="d-title" x="584" y="167" text-anchor="start">Alarm coe-abc-errors</text>
+<text class="d-sub" x="584" y="183" text-anchor="start">ab 1 Fehler pro Minute</text>
+<rect class="d-shadow" x="800" y="145.5" width="208" height="52" rx="10"/>
+<rect class="d-tile" x="800" y="144" width="208" height="52" rx="10"/>
+<g class="d-icon" transform="translate(812 161) scale(0.75)"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g>
+<text class="d-title" x="840" y="167" text-anchor="start">Topic coe-abc-alerts</text>
+<text class="d-sub" x="840" y="183" text-anchor="start">Mail an dich</text>
+<path class="d-arrow d-arrow-accent" d="M 240 94 L 286 94" marker-end="url(#p7c1-audit-de-head-accent)"/>
+<text class="d-code" x="264" y="84" text-anchor="middle">stdout</text>
+<path class="d-arrow" d="M 496 94 L 542 94" marker-end="url(#p7c1-audit-de-head)"/>
+<path class="d-arrow" d="M 392 120 L 392 142" marker-end="url(#p7c1-audit-de-head)"/>
+<path class="d-arrow d-arrow-accent" d="M 496 170 L 542 170" marker-end="url(#p7c1-audit-de-head-accent)"/>
+<path class="d-arrow d-arrow-accent" d="M 752 170 L 798 170" marker-end="url(#p7c1-audit-de-head-accent)"/>
+<rect class="d-band d-band-1" x="16" y="228" width="1008" height="196" rx="12"/>
+<text class="d-label" x="32" y="252" text-anchor="start">AWS CLOUDTRAIL</text>
+<text class="d-meta" x="32" y="268" text-anchor="start">wer was am Konto ändert</text>
+<rect class="d-shadow" x="32" y="281.5" width="208" height="52" rx="10"/>
+<rect class="d-tile" x="32" y="280" width="208" height="52" rx="10"/>
+<g class="d-icon" transform="translate(44 297) scale(0.75)"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g>
+<text class="d-title" x="72" y="303" text-anchor="start">Konsole, CLI, OpenTofu</text>
+<text class="d-sub" x="72" y="319" text-anchor="start">rufen die API auf</text>
+<rect class="d-shadow" x="288" y="281.5" width="208" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="288" y="280" width="208" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(300 297) scale(0.75)"><path d="M12 3 19 6v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/></g>
+<text class="d-title" x="328" y="303" text-anchor="start">CloudTrail</text>
+<text class="d-sub" x="328" y="319" text-anchor="start">ein Ereignis pro Aufruf</text>
+<rect class="d-shadow" x="544" y="281.5" width="208" height="52" rx="10"/>
+<rect class="d-tile" x="544" y="280" width="208" height="52" rx="10"/>
+<g class="d-icon" transform="translate(556 297) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<text class="d-title" x="584" y="303" text-anchor="start">Ereignisverlauf</text>
+<text class="d-sub" x="584" y="319" text-anchor="start">90 Tage, kostenlos</text>
+<rect class="d-shadow" x="544" y="353.5" width="208" height="56" rx="10"/>
+<rect class="d-tile d-tile-accent" x="544" y="352" width="208" height="56" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(556 371) scale(0.75)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g>
+<text class="d-title" x="584" y="377" text-anchor="start">Trail coe-abc-trail</text>
+<text class="d-sub" x="584" y="393" text-anchor="start">beide Regionen, Prüfsummen</text>
+<rect class="d-shadow" x="800" y="353.5" width="208" height="56" rx="10"/>
+<rect class="d-tile" x="800" y="352" width="208" height="56" rx="10"/>
+<g class="d-icon" transform="translate(812 371) scale(0.75)"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h.01M11 14h6"/></g>
+<text class="d-title" x="840" y="370" text-anchor="start">Bucket für den Trail</text>
+<text class="d-code" x="840" y="385" text-anchor="start">coe-abc-trail-&lt;Konto&gt;</text>
+<text class="d-code" x="840" y="400" text-anchor="start">alias/coe-abc</text>
+<path class="d-arrow d-arrow-accent" d="M 240 306 L 286 306" marker-end="url(#p7c1-audit-de-head-accent)"/>
+<path class="d-arrow" d="M 496 306 L 542 306" marker-end="url(#p7c1-audit-de-head)"/>
+<path class="d-arrow d-arrow-accent" d="M 392 332 L 392 380 L 542 380" marker-end="url(#p7c1-audit-de-head-accent)"/>
+<path class="d-arrow d-arrow-accent" d="M 752 380 L 798 380" marker-end="url(#p7c1-audit-de-head-accent)"/>
+</svg>

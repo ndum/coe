@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block head %}{% if waiting %}<meta http-equiv="refresh" content="10">{% endif %}{% endblock %}
+{% block main %}
+<h1>{{ mandate.name }}</h1>
+{% if added is not none %}
+<p class="notice">{{ t.added.format(added=added) }}{% if refused %} {{ t.refused.format(refused=refused) }}{% endif %}</p>
+{% endif %}
+<h2>{{ t.upload }}</h2>
+<form method="post" action="{{ url_for('upload', mandate=mandate.id) }}" enctype="multipart/form-data"
+  {%- if direct %} data-direct="{{ url_for('sign_upload', mandate=mandate.id) }}"{% endif %}>
+  <label>{{ t.category }}
+    <select name="category">
+      {% for key in categories %}<option value="{{ key }}">{{ t.categories[key] }}</option>{% endfor %}
+    </select>
+  </label>
+  <input type="file" name="files" multiple required accept=".pdf,.png,.jpg,.jpeg">
+  <button>{{ t.send }}</button>
+</form>
+<p class="hint">{{ t.upload_hint }}</p>
+<h2>{{ t.receipts }}</h2>
+{% if receipts %}
+<table>
+  <thead><tr><th>{{ t.received }}</th><th>{{ t.file }}</th><th>{{ t.category }}</th><th>{{ t.status }}</th><th>{{ t.result }}</th></tr></thead>
+  <tbody>
+  {% for receipt in receipts %}
+    <tr>
+      <td>{{ receipt.received | when }}</td>
+      <td><a href="{{ url_for('receipt_file', mandate=mandate.id, receipt=receipt.receipt) }}">{{ receipt.name }}</a></td>
+      <td>{{ receipt.kind_label }}</td>
+      <td><span class="badge {{ receipt.status }}">{{ receipt.label }}</span></td>
+      <td>{{ receipt.result }}{% if receipt.expense_text %}<br><span class="hint">{{ receipt.expense_text }}</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>{{ t.none }}</p>
+{% endif %}
+{% if direct %}<script src="{{ url_for('static', filename='upload.js') }}" defer></script>{% endif %}
+{% endblock %}

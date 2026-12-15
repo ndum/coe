@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ t.office }}</h1>
+<p>{{ t.mandates }}: {{ mandates | length }} · {{ t.count }}: {{ totals['count'] }} · {{ t.open }}: {{ totals['open'] }}
+  · {{ t.statuses.recorded }}: {{ totals['recorded'] }} · {{ t.statuses.duplicate }}: {{ totals['duplicate'] }}
+  · {{ t.statuses.rejected }}: {{ totals['rejected'] }} · {{ t.statuses.failed }}: {{ totals['failed'] }}</p>
+{% if queue %}
+<p>{{ t.queue }}: {{ queue.visible }} {{ t.visible }} · {{ queue.in_flight }} {{ t.in_flight }}{% if queue.dead_letter is defined %} · {{ queue.dead_letter }} {{ t.dead_letter }}{% endif %}</p>
+{% endif %}
+<h2>{{ t.mandates }}</h2>
+{% if mandates %}
+<table>
+  <thead><tr><th>{{ t.name }}</th><th class="number">{{ t.count }}</th><th class="number">{{ t.open }}</th>
+    <th class="number">{{ t.statuses.recorded }}</th><th class="number">{{ t.statuses.duplicate }}</th>
+    <th class="number">{{ t.statuses.rejected }}</th><th></th></tr></thead>
+  <tbody>
+  {% for mandate in mandates %}
+    <tr>
+      <td>{{ mandate.name }}</td>
+      <td class="number">{{ mandate.count }}</td>
+      <td class="number">{{ mandate.counts['open'] }}</td>
+      <td class="number">{{ mandate.counts['recorded'] }}</td>
+      <td class="number">{{ mandate.counts['duplicate'] }}</td>
+      <td class="number">{{ mandate.counts['rejected'] }}</td>
+      <td><form class="inline" method="post" action="{{ url_for('renew_link', mandate=mandate.id) }}"><button class="quiet">{{ t.new_link }}</button></form></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+<h2>{{ t.new_mandate }}</h2>
+<form method="post" action="{{ url_for('create_mandate') }}">
+  <label>{{ t.name }} <input name="name" required maxlength="80"></label>
+  <button>{{ t.create }}</button>
+</form>
+{% if recent %}
+<h2>{{ t.recent }}</h2>
+<table>
+  <thead><tr><th>{{ t.received }}</th><th>{{ t.mandate }}</th><th>{{ t.file }}</th><th>{{ t.status }}</th><th>{{ t.result }}</th></tr></thead>
+  <tbody>
+  {% for receipt in recent %}
+    <tr>
+      <td>{{ receipt.received | when }}</td>
+      <td>{{ receipt.mandate_name }}</td>
+      <td><a href="{{ url_for('office_receipt', mandate=receipt.mandate_id, receipt=receipt.receipt) }}">{{ receipt.name }}</a></td>
+      <td><span class="badge {{ receipt.status }}">{{ receipt.label }}</span></td>
+      <td>{{ receipt.result }}{% if receipt.expense_text %}<br><span class="hint">{{ receipt.expense_text }}</span>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

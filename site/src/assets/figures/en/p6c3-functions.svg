@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 350" role="img" aria-labelledby="p6c3-functions-en-title p6c3-functions-en-desc">
+<title id="p6c3-functions-en-title">Two functions with their triggers</title>
+<desc id="p6c3-functions-en-desc">At the top, a member uploads a file through a task of the portal. The task stores it in the bucket coe-abc-files under uploads/. S3 reports the new object and calls the function coe-abc-files asynchronously. It reads the file, computes its SHA-256 checksum and writes an item of the type file into the table coe-abc-events on the right. At the bottom, a page of the portal in the browser calls GET /stats at the HTTP API coe-abc-api, with the address of the portal as its origin. The API checks CORS and lets through at most 5 requests per second with bursts up to 10, more get the answer 429. It calls the function coe-abc-stats synchronously and waits for its answer. The function queries one partition of the table for each of the last seven days and counts the events. Both functions run with LabRole and reserve 3 of the 10 concurrent environments that the lab allows. Notice that S3 does not wait for the function, while the API does.</desc>
+<defs><marker id="p6c3-functions-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p6c3-functions-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="1040" height="350" rx="14"/>
+<rect class="d-band d-band-4" x="16" y="16" width="792" height="128" rx="12"/>
+<text class="d-label" x="32" y="40" text-anchor="start">UPLOAD</text>
+<rect class="d-shadow" x="32" y="61.5" width="164" height="56" rx="10"/>
+<rect class="d-tile" x="32" y="60" width="164" height="56" rx="10"/>
+<g class="d-icon" transform="translate(44 79) scale(0.75)"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>
+<text class="d-title" x="72" y="85" text-anchor="start">Task of the portal</text>
+<text class="d-sub" x="72" y="101" text-anchor="start">POST /files</text>
+<rect class="d-shadow" x="280" y="61.5" width="202" height="56" rx="10"/>
+<rect class="d-tile" x="280" y="60" width="202" height="56" rx="10"/>
+<g class="d-icon" transform="translate(292 79) scale(0.75)"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h.01M11 14h6"/></g>
+<text class="d-title" x="320" y="85" text-anchor="start">Bucket coe-abc-files</text>
+<text class="d-sub" x="320" y="101" text-anchor="start">prefix uploads/</text>
+<rect class="d-shadow" x="588" y="61.5" width="204" height="56" rx="10"/>
+<rect class="d-tile d-tile-accent" x="588" y="60" width="204" height="56" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(600 79) scale(0.75)"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6l2.3 1.8M17.5 16.2l2.3 1.8M4.2 18l2.3-1.8M17.5 7.8 19.8 6M2.5 12h3M18.5 12h3"/></g>
+<text class="d-title" x="628" y="85" text-anchor="start">Function coe-abc-files</text>
+<text class="d-sub" x="628" y="101" text-anchor="start">reads the file, SHA-256</text>
+<path class="d-arrow" d="M 196 88 L 278 88" marker-end="url(#p6c3-functions-en-head)"/>
+<path class="d-arrow d-arrow-accent" d="M 482 88 L 586 88" marker-end="url(#p6c3-functions-en-head-accent)"/>
+<text class="d-code" x="535" y="78" text-anchor="middle">ObjectCreated</text>
+<text class="d-sub" x="535" y="106" text-anchor="middle">asynchronous</text>
+<rect class="d-band d-band-2" x="16" y="160" width="792" height="128" rx="12"/>
+<text class="d-label d-label-blue" x="32" y="184" text-anchor="start">API</text>
+<rect class="d-shadow" x="32" y="205.5" width="164" height="56" rx="10"/>
+<rect class="d-tile" x="32" y="204" width="164" height="56" rx="10"/>
+<g class="d-icon" transform="translate(44 223) scale(0.75)"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g>
+<text class="d-title" x="72" y="229" text-anchor="start">Page of the portal</text>
+<text class="d-sub" x="72" y="245" text-anchor="start">fetch in the browser</text>
+<rect class="d-shadow" x="280" y="205.5" width="202" height="56" rx="10"/>
+<rect class="d-tile" x="280" y="204" width="202" height="56" rx="10"/>
+<g class="d-icon" transform="translate(292 223) scale(0.75)"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></g>
+<text class="d-title" x="320" y="229" text-anchor="start">HTTP API coe-abc-api</text>
+<text class="d-sub" x="320" y="245" text-anchor="start">CORS, 5 per second</text>
+<rect class="d-shadow" x="588" y="205.5" width="204" height="56" rx="10"/>
+<rect class="d-tile d-tile-accent" x="588" y="204" width="204" height="56" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(600 223) scale(0.75)"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/></g>
+<text class="d-title" x="628" y="229" text-anchor="start">Function coe-abc-stats</text>
+<text class="d-sub" x="628" y="245" text-anchor="start">counts seven days</text>
+<path class="d-arrow" d="M 196 232 L 278 232" marker-end="url(#p6c3-functions-en-head)"/>
+<text class="d-code" x="238" y="222" text-anchor="middle">GET /stats</text>
+<path class="d-arrow d-arrow-accent" d="M 482 232 L 586 232" marker-end="url(#p6c3-functions-en-head-accent)"/>
+<text class="d-sub" x="535" y="250" text-anchor="middle">synchronous</text>
+<rect class="d-band d-band-3" x="824" y="16" width="200" height="272" rx="12"/>
+<rect class="d-shadow" x="840" y="113.5" width="168" height="56" rx="10"/>
+<rect class="d-tile d-tile-violet" x="840" y="112" width="168" height="56" rx="10"/>
+<g class="d-icon d-icon-violet" transform="translate(852 131) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title d-title-violet" x="880" y="137" text-anchor="start">Table</text>
+<text class="d-code" x="880" y="153" text-anchor="start">coe-abc-events</text>
+<text class="d-sub" x="924" y="196" text-anchor="middle">type file with size and</text>
+<text class="d-sub" x="924" y="212" text-anchor="middle">checksum, events of</text>
+<text class="d-sub" x="924" y="228" text-anchor="middle">the portal</text>
+<path class="d-arrow d-arrow-accent" d="M 792 88 L 816 88 L 816 126 L 838 126" marker-end="url(#p6c3-functions-en-head-accent)"/>
+<text class="d-code" x="792" y="132" text-anchor="end">PutItem</text>
+<path class="d-arrow" d="M 792 232 L 816 232 L 816 154 L 838 154" marker-end="url(#p6c3-functions-en-head)"/>
+<text class="d-code" x="792" y="196" text-anchor="end">Query per day</text>
+<rect class="d-strip" x="32" y="304" width="976" height="30" rx="8"/>
+<text class="d-sub" x="520" y="323" text-anchor="middle">Each reserves 3 of the 10 concurrent environments of the lab, both functions with LabRole</text>
+</svg>

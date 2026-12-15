@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-labelledby="p7c3-backup-en-title p7c3-backup-en-desc">
+<title id="p7c3-backup-en-title">RPO and RTO, and two ways back for the table</title>
+<desc id="p7c3-backup-en-desc">At the top, a time line runs from left to right, not to scale. At 5 a.m. UTC the plan backs up the table. At 2:10 p.m. an error deletes items, at 2:40 p.m. the portal runs again. Three spans sit below the line. With the daily backup alone, the data from 5 a.m. to 2:10 p.m. is lost, so the RPO is 9 hours and 10 minutes. With PITR you restore the table to one second before the error, and the RPO shrinks to seconds. The 30 minutes from the error to normal operation are the RTO. At the bottom are two ways back. In the first, PITR keeps every change of the table coe-abc-events for 35 days, and the command restore-table-to-point-in-time creates the new table coe-abc-events-restored from it. In the second, the plan coe-abc backs up the table daily at 5 a.m. UTC into the vault coe-abc, which comes from the CLI and outlives every tofu destroy. Each recovery point stays there for seven days. Notice that every restore creates a new table and leaves the old one as it is.</desc>
+<defs><marker id="p7c3-backup-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p7c3-backup-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="1040" height="440" rx="14"/>
+<rect class="d-band d-band-1" x="16" y="16" width="1008" height="196" rx="12"/>
+<text class="d-label" x="32" y="40" text-anchor="start">TIME LINE OF AN ERROR</text>
+<text class="d-meta" x="32" y="56" text-anchor="start">not to scale</text>
+<path class="d-arrow" d="M 48 116 L 1000 116" marker-end="url(#p7c3-backup-en-head)"/>
+<path class="d-line" d="M 96 108 L 96 124"/>
+<text class="d-sub" x="96" y="86" text-anchor="middle">5 a.m. UTC</text>
+<text class="d-sub" x="96" y="100" text-anchor="middle">daily backup</text>
+<path class="d-line d-line-accent" d="M 600 108 L 600 124"/>
+<text class="d-sub" x="600" y="86" text-anchor="middle">2:10 p.m.</text>
+<text class="d-sub" x="600" y="100" text-anchor="middle">an error deletes items</text>
+<path class="d-line" d="M 864 108 L 864 124"/>
+<text class="d-sub" x="864" y="86" text-anchor="middle">2:40 p.m.</text>
+<text class="d-sub" x="864" y="100" text-anchor="middle">portal runs again</text>
+<path class="d-line d-line-accent" d="M 96 142 L 96 148 L 600 148 L 600 142"/>
+<text class="d-sub" x="348" y="166" text-anchor="middle">RPO with the daily backup: 9 h 10 min</text>
+<path class="d-line d-line-accent" d="M 586 176 L 586 182 L 600 182 L 600 176"/>
+<text class="d-sub" x="580" y="196" text-anchor="end">RPO with PITR: seconds</text>
+<path class="d-line d-line-accent" d="M 600 142 L 600 148 L 864 148 L 864 142"/>
+<text class="d-sub" x="732" y="166" text-anchor="middle">RTO: 30 min</text>
+<rect class="d-band d-band-2" x="16" y="228" width="1008" height="196" rx="12"/>
+<text class="d-label d-label-blue" x="32" y="252" text-anchor="start">TWO WAYS BACK</text>
+<text class="d-meta" x="32" y="268" text-anchor="start">both create a new table</text>
+<rect class="d-shadow" x="32" y="281.5" width="208" height="52" rx="10"/>
+<rect class="d-tile d-tile-violet" x="32" y="280" width="208" height="52" rx="10"/>
+<g class="d-icon d-icon-violet" transform="translate(44 297) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title d-title-violet" x="72" y="303" text-anchor="start">Table</text>
+<text class="d-code" x="72" y="319" text-anchor="start">coe-abc-events</text>
+<rect class="d-shadow" x="288" y="281.5" width="208" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="288" y="280" width="208" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(300 297) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<text class="d-title" x="328" y="303" text-anchor="start">PITR</text>
+<text class="d-sub" x="328" y="319" text-anchor="start">every second, 35 days</text>
+<rect class="d-shadow" x="544" y="281.5" width="208" height="52" rx="10"/>
+<rect class="d-tile" x="544" y="280" width="208" height="52" rx="10"/>
+<g class="d-icon" transform="translate(556 297) scale(0.75)"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.3h-4.3M5.5 21v-4.3h4.3"/></g>
+<text class="d-title" x="584" y="303" text-anchor="start">Restore</text>
+<text class="d-sub" x="584" y="319" text-anchor="start">to the second</text>
+<rect class="d-shadow" x="800" y="281.5" width="208" height="52" rx="10"/>
+<rect class="d-tile d-tile-violet" x="800" y="280" width="208" height="52" rx="10"/>
+<g class="d-icon d-icon-violet" transform="translate(812 297) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title d-title-violet" x="840" y="303" text-anchor="start">New table</text>
+<text class="d-code" x="840" y="319" text-anchor="start">coe-abc-events-restored</text>
+<rect class="d-shadow" x="288" y="357.5" width="208" height="52" rx="10"/>
+<rect class="d-tile" x="288" y="356" width="208" height="52" rx="10"/>
+<g class="d-icon" transform="translate(300 373) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<text class="d-title" x="328" y="379" text-anchor="start">Plan coe-abc</text>
+<text class="d-sub" x="328" y="395" text-anchor="start">daily at 5 a.m. UTC</text>
+<rect class="d-shadow" x="544" y="357.5" width="208" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="544" y="356" width="208" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(556 373) scale(0.75)"><path d="M12 3 19 6v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/></g>
+<text class="d-title" x="584" y="379" text-anchor="start">Vault coe-abc</text>
+<text class="d-sub" x="584" y="395" text-anchor="start">from the CLI, stays</text>
+<rect class="d-shadow" x="800" y="357.5" width="208" height="52" rx="10"/>
+<rect class="d-tile" x="800" y="356" width="208" height="52" rx="10"/>
+<g class="d-icon" transform="translate(812 373) scale(0.75)"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h.01M11 14h6"/></g>
+<text class="d-title" x="840" y="379" text-anchor="start">Recovery point</text>
+<text class="d-sub" x="840" y="395" text-anchor="start">stays 7 days</text>
+<path class="d-arrow d-arrow-accent" d="M 240 306 L 286 306" marker-end="url(#p7c3-backup-en-head-accent)"/>
+<path class="d-arrow d-arrow-accent" d="M 496 306 L 542 306" marker-end="url(#p7c3-backup-en-head-accent)"/>
+<path class="d-arrow d-arrow-accent" d="M 752 306 L 798 306" marker-end="url(#p7c3-backup-en-head-accent)"/>
+<path class="d-arrow" d="M 136 332 L 136 382 L 286 382" marker-end="url(#p7c3-backup-en-head)"/>
+<path class="d-arrow" d="M 496 382 L 542 382" marker-end="url(#p7c3-backup-en-head)"/>
+<path class="d-arrow" d="M 752 382 L 798 382" marker-end="url(#p7c3-backup-en-head)"/>
+</svg>

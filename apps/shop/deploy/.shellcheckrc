@@ -1,0 +1,3 @@
+# The user data sets its settings at the top, and the loop at its end reads them by name. ShellCheck
+# cannot follow that and would report every setting as unused
+disable=SC2034

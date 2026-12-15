@@ -1,0 +1,32 @@
+name: images
+
+# Builds the images of the applications to check their Dockerfiles. Nothing is pushed, the students
+# build their own images and push them into the repository in ECR of their account
+on:
+  pull_request:
+    paths: [apps/**]
+  push:
+    branches: [main]
+    paths: [apps/**]
+
+permissions:
+  contents: read
+
+jobs:
+  image:
+    name: Image of ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [portal, shop, receipts]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: apps/${{ matrix.app }}
+          file: apps/${{ matrix.app }}/Dockerfile
+          platforms: linux/amd64
+          provenance: false
+          push: false
+          tags: coe-${{ matrix.app }}:check

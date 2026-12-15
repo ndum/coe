@@ -1,0 +1,67 @@
+---
+// The footer of Starlight with the licences of the course and the commit the site is built from
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+import { commit } from '../version.mjs';
+
+const english = Astro.locals.starlightRoute.lang === 'en';
+const repo = 'https://github.com/ndum/coe';
+const ccBySa = english ? 'https://creativecommons.org/licenses/by-sa/4.0/' : 'https://creativecommons.org/licenses/by-sa/4.0/deed.de';
+const mit = `${repo}/blob/main/LICENSES/MIT.txt`;
+// The date of the commit in the form of the language, 8. November 2026 or November 8, 2026
+const day = commit.date
+  ? new Intl.DateTimeFormat(english ? 'en-US' : 'de-CH', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+      new Date(`${commit.date}T00:00:00Z`),
+    )
+  : '';
+---
+
+<Default><slot /></Default>
+{
+  english ? (
+    <p class="lt-licence">
+      Text and figures are licensed under <a href={ccBySa}>CC BY-SA 4.0</a> and the code under the <a href={mit}>MIT License</a>. The sources are on <a href={repo}>GitHub</a>.
+    </p>
+  ) : (
+    <p class="lt-licence">
+      Texte und Abbildungen stehen unter <a href={ccBySa}>CC BY-SA 4.0</a> und der Code unter der <a href={mit}>MIT-Lizenz</a>. Die Quellen liegen auf <a href={repo}>GitHub</a>.
+    </p>
+  )
+}
+{
+  /* The course names AWS services in plain text only, the notice rules out the impression of an AWS offer */
+  english ? (
+    <p class="lt-licence lt-marks">
+      AWS, Amazon Web Services and the names of AWS services are trademarks of Amazon.com, Inc. or its affiliates. This course is not offered, sponsored or endorsed by AWS.
+    </p>
+  ) : (
+    <p class="lt-licence lt-marks">
+      AWS, Amazon Web Services und die Namen der AWS-Dienste sind Marken von Amazon.com, Inc. oder verbundenen Unternehmen. Der Kurs ist kein Angebot von AWS und wird von AWS weder unterstützt noch geprüft.
+    </p>
+  )
+}
+{
+  commit.sha && (
+    <p class="lt-licence lt-version">
+      {english ? 'Version ' : 'Stand '}
+      <a href={`${repo}/commit/${commit.sha}`}>{commit.short}</a>
+      {day && (english ? ` of ${day}` : ` vom ${day}`)}
+    </p>
+  )
+}
+
+<style>
+  .lt-licence {
+    margin-top: 2rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+    text-align: center;
+  }
+  .lt-licence a {
+    color: inherit;
+  }
+  .lt-version,
+  .lt-marks {
+    margin-top: 0.25rem;
+  }
+</style>

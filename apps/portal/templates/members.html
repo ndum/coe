@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+  <h1>{{ t.members }}</h1>
+  {% if notice %}<p class="notice">{{ notice }}</p>{% endif %}
+  <table>
+    <tr><th>{{ t.name }}</th><th>{{ t.sector }}</th><th>{{ t.joined }}</th></tr>
+    {% for member in members %}
+      <tr><td>{{ member.name }}</td><td>{{ member.sector }}</td><td>{{ member.joined }}</td></tr>
+    {% endfor %}
+  </table>
+  <form method="post">
+    <label>{{ t.name }} <input name="name" maxlength="80" required></label>
+    <label>{{ t.sector }} <input name="sector" maxlength="80" required></label>
+    <button>{{ t.admit }}</button>
+  </form>
+{% endblock %}

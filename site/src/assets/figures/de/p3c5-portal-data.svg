@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 408" role="img" aria-labelledby="p3c5-portal-data-de-title p3c5-portal-data-de-desc">
+<title id="p3c5-portal-data-de-title">Wo das Portal seine Daten ablegt</title>
+<desc id="p3c5-portal-data-de-desc">Das Portal in der Mitte läuft auf EC2 und liest seine Einstellungen aus /etc/portal.env. Oben rufen die Mitglieder es im Browser über HTTP auf. Links holt es mit PORTAL_DB_SECRET das Passwort aus Secrets Manager und verbindet sich mit PORTAL_DB_HOST mit der Datenbank auf RDS, die Mitglieder und Mitteilungen enthält. Rechts legt es mit PORTAL_BUCKET Dateien unter uploads/ in S3 ab und schreibt mit PORTAL_EVENTS_TABLE Ereignisse in DynamoDB. Gestrichelt holt der Browser eine Datei mit einer Presigned URL direkt aus S3. Achte darauf, dass in den Einstellungen nur Namen und Adressen stehen, das Passwort bleibt in Secrets Manager.</desc>
+<defs><marker id="p3c5-portal-data-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p3c5-portal-data-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="760" height="408" rx="14"/>
+<rect class="d-shadow" x="286" y="17.5" width="188" height="48" rx="10"/>
+<rect class="d-tile" x="286" y="16" width="188" height="48" rx="10"/>
+<g class="d-icon" transform="translate(298 31) scale(0.75)"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></g>
+<text class="d-title" x="326" y="37" text-anchor="start">Mitglieder</text>
+<text class="d-sub" x="326" y="53" text-anchor="start">im Browser</text>
+<rect class="d-shadow" x="262" y="169.5" width="236" height="60" rx="10"/>
+<rect class="d-tile d-tile-accent" x="262" y="168" width="236" height="60" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(274 189) scale(0.75)"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text class="d-title" x="302" y="195" text-anchor="start">Portal</text>
+<text class="d-sub" x="302" y="211" text-anchor="start">EC2 mit /etc/portal.env</text>
+<rect class="d-shadow" x="24" y="105.5" width="210" height="56" rx="10"/>
+<rect class="d-tile" x="24" y="104" width="210" height="56" rx="10"/>
+<g class="d-icon" transform="translate(36 123) scale(0.75)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+<text class="d-title" x="64" y="129" text-anchor="start">Secrets Manager</text>
+<text class="d-sub" x="64" y="145" text-anchor="start">Passwort der Datenbank</text>
+<rect class="d-shadow" x="24" y="261.5" width="210" height="56" rx="10"/>
+<rect class="d-tile d-tile-violet" x="24" y="260" width="210" height="56" rx="10"/>
+<g class="d-icon d-icon-violet" transform="translate(36 279) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title d-title-violet" x="64" y="285" text-anchor="start">RDS mit PostgreSQL</text>
+<text class="d-sub" x="64" y="301" text-anchor="start">Mitglieder, Mitteilungen</text>
+<rect class="d-shadow" x="526" y="105.5" width="210" height="56" rx="10"/>
+<rect class="d-tile" x="526" y="104" width="210" height="56" rx="10"/>
+<g class="d-icon" transform="translate(538 123) scale(0.75)"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h.01M11 14h6"/></g>
+<text class="d-title" x="566" y="129" text-anchor="start">S3</text>
+<text class="d-sub" x="566" y="145" text-anchor="start">Dateien unter uploads/</text>
+<rect class="d-shadow" x="526" y="261.5" width="210" height="56" rx="10"/>
+<rect class="d-tile" x="526" y="260" width="210" height="56" rx="10"/>
+<g class="d-icon" transform="translate(538 279) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title" x="566" y="285" text-anchor="start">DynamoDB</text>
+<text class="d-sub" x="566" y="301" text-anchor="start">Ereignisse nach Tag</text>
+<path class="d-arrow d-arrow-accent" d="M 380 64 L 380 166" marker-end="url(#p3c5-portal-data-de-head-accent)"/>
+<text class="d-sub" x="390" y="118" text-anchor="start">HTTP</text>
+<path class="d-arrow" d="M 262 186 L 248 186 L 248 132 L 236 132" marker-end="url(#p3c5-portal-data-de-head)"/>
+<path class="d-arrow d-arrow-accent" d="M 262 210 L 248 210 L 248 288 L 236 288" marker-end="url(#p3c5-portal-data-de-head-accent)"/>
+<path class="d-arrow" d="M 498 186 L 512 186 L 512 132 L 524 132" marker-end="url(#p3c5-portal-data-de-head)"/>
+<path class="d-arrow" d="M 498 210 L 512 210 L 512 288 L 524 288" marker-end="url(#p3c5-portal-data-de-head)"/>
+<text class="d-code" x="24" y="180" text-anchor="start">PORTAL_DB_SECRET</text>
+<text class="d-code" x="24" y="336" text-anchor="start">PORTAL_DB_HOST</text>
+<text class="d-code" x="526" y="180" text-anchor="start">PORTAL_BUCKET</text>
+<text class="d-code" x="526" y="336" text-anchor="start">PORTAL_EVENTS_TABLE</text>
+<path class="d-arrow d-dashed" d="M 474 40 L 631 40 L 631 102" marker-end="url(#p3c5-portal-data-de-head)"/>
+<text class="d-sub" x="486" y="32" text-anchor="start">Download mit Presigned URL</text>
+<rect class="d-strip" x="24" y="362" width="712" height="30" rx="8"/>
+<text class="d-sub" x="380" y="381" text-anchor="middle">Nur die Datenbank liegt in der VPC, die anderen Dienste erreicht das Portal über HTTPS</text>
+</svg>

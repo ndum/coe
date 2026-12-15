@@ -1,0 +1,25 @@
+[Unit]
+Description=Web shop of Veloatelier Matte
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=shop
+WorkingDirectory=/opt/shop
+Environment=PORT=80 SHOP_DATA_DIR=/var/lib/shop SHOP_DB_CA=/opt/shop/rds-ca.pem
+# Settings of the instance such as SHOP_DB_HOST, the minus lets the shop start without the file
+EnvironmentFile=-/etc/shop.env
+ExecStart=/opt/shop/venv/bin/gunicorn
+# The log file is what the CloudWatch agent sends to CloudWatch Logs
+StandardOutput=append:/var/log/shop/shop.log
+StandardError=inherit
+# Ports below 1024 need root, this capability lets the unprivileged user bind port 80
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+# systemd creates /var/lib/shop and /var/log/shop for the user shop
+StateDirectory=shop
+LogsDirectory=shop
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

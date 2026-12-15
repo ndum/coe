@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-labelledby="p1c1-regions-en-title p1c1-regions-en-desc">
+<title id="p1c1-regions-en-title">A region with three Availability Zones</title>
+<desc id="p1c1-regions-en-desc">The region us-east-1 in Northern Virginia with three of its six Availability Zones us-east-1a, us-east-1b and us-east-1c. Each zone consists of one or more data centers with their own power and cooling. A low-latency network connects the zones, and the data stays in the region. From part 4 on the portal runs in two zones, so it survives the loss of one zone. Notice that a zone can be more than one data center.</desc>
+<defs><marker id="p1c1-regions-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p1c1-regions-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="760" height="372" rx="14"/>
+<rect class="d-band d-band-1" x="16" y="16" width="728" height="340" rx="12"/>
+<text class="d-label" x="32" y="40" text-anchor="start">REGION US-EAST-1</text>
+<text class="d-meta" x="32" y="56" text-anchor="start">Northern Virginia, six Availability Zones, three of them shown</text>
+<rect class="d-band d-band-2" x="32" y="72" width="216" height="220" rx="12"/>
+<text class="d-label d-label-blue" x="48" y="96" text-anchor="start">US-EAST-1A</text>
+<text class="d-meta" x="48" y="112" text-anchor="start">own power, own cooling</text>
+<rect class="d-shadow" x="48" y="125.5" width="184" height="40" rx="10"/>
+<rect class="d-tile" x="48" y="124" width="184" height="40" rx="10"/>
+<text class="d-title" x="140" y="148.5" text-anchor="middle">Data center</text>
+<rect class="d-shadow" x="48" y="173.5" width="184" height="40" rx="10"/>
+<rect class="d-tile" x="48" y="172" width="184" height="40" rx="10"/>
+<text class="d-title" x="140" y="196.5" text-anchor="middle">Data center</text>
+<rect class="d-shadow" x="48" y="225.5" width="184" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="48" y="224" width="184" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(60 241) scale(0.75)"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text class="d-title" x="88" y="247" text-anchor="start">Portal</text>
+<text class="d-sub" x="88" y="263" text-anchor="start">in two zones from part 4</text>
+<rect class="d-band d-band-2" x="272" y="72" width="216" height="220" rx="12"/>
+<text class="d-label d-label-blue" x="288" y="96" text-anchor="start">US-EAST-1B</text>
+<text class="d-meta" x="288" y="112" text-anchor="start">own power, own cooling</text>
+<rect class="d-shadow" x="288" y="125.5" width="184" height="40" rx="10"/>
+<rect class="d-tile" x="288" y="124" width="184" height="40" rx="10"/>
+<text class="d-title" x="380" y="148.5" text-anchor="middle">Data center</text>
+<rect class="d-shadow" x="288" y="173.5" width="184" height="40" rx="10"/>
+<rect class="d-tile" x="288" y="172" width="184" height="40" rx="10"/>
+<text class="d-title" x="380" y="196.5" text-anchor="middle">Data center</text>
+<rect class="d-shadow" x="288" y="225.5" width="184" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="288" y="224" width="184" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(300 241) scale(0.75)"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text class="d-title" x="328" y="247" text-anchor="start">Portal</text>
+<text class="d-sub" x="328" y="263" text-anchor="start">in two zones from part 4</text>
+<rect class="d-band d-band-2" x="512" y="72" width="216" height="220" rx="12"/>
+<text class="d-label d-label-blue" x="528" y="96" text-anchor="start">US-EAST-1C</text>
+<text class="d-meta" x="528" y="112" text-anchor="start">own power, own cooling</text>
+<rect class="d-shadow" x="528" y="125.5" width="184" height="40" rx="10"/>
+<rect class="d-tile" x="528" y="124" width="184" height="40" rx="10"/>
+<text class="d-title" x="620" y="148.5" text-anchor="middle">Data center</text>
+<rect class="d-shadow" x="528" y="173.5" width="184" height="40" rx="10"/>
+<rect class="d-tile" x="528" y="172" width="184" height="40" rx="10"/>
+<text class="d-title" x="620" y="196.5" text-anchor="middle">Data center</text>
+<rect class="d-shadow" x="528" y="225.5" width="184" height="52" rx="10"/>
+<rect class="d-tile" x="528" y="224" width="184" height="52" rx="10"/>
+<text class="d-title" x="620" y="247" text-anchor="middle">More servers</text>
+<text class="d-sub" x="620" y="263" text-anchor="middle">as needed</text>
+<rect class="d-strip" x="32" y="304" width="696" height="36" rx="8"/>
+<text class="d-sub" x="380" y="326" text-anchor="middle">Low-latency network between the zones, the data stays in the region</text>
+</svg>

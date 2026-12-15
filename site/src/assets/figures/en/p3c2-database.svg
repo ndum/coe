@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="p3c2-database-en-title p3c2-database-en-desc">
+<title id="p3c2-database-en-title">The database in the private subnets</title>
+<desc id="p3c2-database-en-desc">The VPC coe-abc-vpc with the zone us-east-1a on the left and us-east-1b on the right. At the top, requests from the internet over HTTP and from the laptop through Session Manager reach the portal in the public subnet of us-east-1a, which belongs to the group web. Below it, in the private subnet of the same zone, lies the database coe-abc-db with PostgreSQL in the group db, which accepts port 5432 only from the group web. The private subnet of us-east-1b holds the copy that RDS runs only with Multi-AZ. A band at the bottom shows the subnet group coe-abc-db made of the two private subnets. Notice that no arrow leads from the internet straight to the database.</desc>
+<defs><marker id="p3c2-database-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p3c2-database-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="760" height="520" rx="14"/>
+<rect class="d-shadow" x="40" y="17.5" width="168" height="48" rx="10"/>
+<rect class="d-tile" x="40" y="16" width="168" height="48" rx="10"/>
+<g class="d-icon" transform="translate(52 31) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g>
+<text class="d-title" x="80" y="37" text-anchor="start">Internet</text>
+<text class="d-sub" x="80" y="53" text-anchor="start">HTTP 80</text>
+<rect class="d-shadow" x="232" y="17.5" width="188" height="48" rx="10"/>
+<rect class="d-tile" x="232" y="16" width="188" height="48" rx="10"/>
+<g class="d-icon" transform="translate(244 31) scale(0.75)"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g>
+<text class="d-title" x="272" y="37" text-anchor="start">Laptop</text>
+<text class="d-sub" x="272" y="53" text-anchor="start">Session Manager</text>
+<rect class="d-band d-band-2" x="16" y="92" width="728" height="412" rx="12"/>
+<text class="d-label d-label-blue" x="32" y="116" text-anchor="start">VPC</text>
+<text class="d-meta" x="32" y="134" text-anchor="start">coe-abc-vpc, 10.0.0.0/16 in us-east-1</text>
+<rect class="d-band d-band-1" x="40" y="148" width="328" height="302" rx="12"/>
+<text class="d-label" x="54" y="170" text-anchor="start">AVAILABILITY ZONE</text>
+<text class="d-meta" x="54" y="186" text-anchor="start">us-east-1a</text>
+<rect class="d-band d-band-4" x="52" y="198" width="304" height="112" rx="12"/>
+<text class="d-label" x="66" y="218" text-anchor="start">PUBLIC SUBNET</text>
+<text class="d-meta" x="66" y="234" text-anchor="start">public1</text>
+<rect class="d-band d-band-3" x="52" y="322" width="304" height="116" rx="12"/>
+<text class="d-label d-label-violet" x="66" y="342" text-anchor="start">PRIVATE SUBNET</text>
+<text class="d-meta" x="66" y="358" text-anchor="start">private1</text>
+<rect class="d-band d-band-1" x="392" y="148" width="328" height="302" rx="12"/>
+<text class="d-label" x="406" y="170" text-anchor="start">AVAILABILITY ZONE</text>
+<text class="d-meta" x="406" y="186" text-anchor="start">us-east-1b</text>
+<rect class="d-band d-band-4" x="404" y="198" width="304" height="112" rx="12"/>
+<text class="d-label" x="418" y="218" text-anchor="start">PUBLIC SUBNET</text>
+<text class="d-meta" x="418" y="234" text-anchor="start">public2</text>
+<rect class="d-band d-band-3" x="404" y="322" width="304" height="116" rx="12"/>
+<text class="d-label d-label-violet" x="418" y="342" text-anchor="start">PRIVATE SUBNET</text>
+<text class="d-meta" x="418" y="358" text-anchor="start">private2</text>
+<rect class="d-shadow" x="66" y="247.5" width="276" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="66" y="246" width="276" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(78 263) scale(0.75)"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text class="d-title" x="106" y="269" text-anchor="start">Portal</text>
+<text class="d-sub" x="106" y="285" text-anchor="start">EC2 in the group web</text>
+<rect class="d-shadow" x="418" y="247.5" width="276" height="52" rx="10"/>
+<rect class="d-tile" x="418" y="246" width="276" height="52" rx="10"/>
+<text class="d-title" x="556" y="269" text-anchor="middle">free</text>
+<text class="d-sub" x="556" y="285" text-anchor="middle">second instance from part 4</text>
+<rect class="d-shadow" x="66" y="373.5" width="276" height="52" rx="10"/>
+<rect class="d-tile d-tile-violet" x="66" y="372" width="276" height="52" rx="10"/>
+<g class="d-icon d-icon-violet" transform="translate(78 389) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title d-title-violet" x="106" y="395" text-anchor="start">Database coe-abc-db</text>
+<text class="d-sub" x="106" y="411" text-anchor="start">PostgreSQL in the group db</text>
+<rect class="d-shadow" x="480" y="373.5" width="214" height="52" rx="10"/>
+<rect class="d-tile" x="480" y="372" width="214" height="52" rx="10"/>
+<g class="d-icon" transform="translate(492 389) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title" x="520" y="395" text-anchor="start">Copy with Multi-AZ</text>
+<text class="d-sub" x="520" y="411" text-anchor="start">not in the course, costs more</text>
+<path class="d-arrow d-arrow-accent" d="M 124 64 L 124 78 L 248 78 L 248 244" marker-end="url(#p3c2-database-en-head-accent)"/>
+<path class="d-arrow d-dashed" d="M 326 64 L 326 244" marker-end="url(#p3c2-database-en-head)"/>
+<path class="d-arrow d-arrow-accent" d="M 220 298 L 220 370" marker-end="url(#p3c2-database-en-head-accent)"/>
+<text class="d-code" x="230" y="364" text-anchor="start">TCP 5432</text>
+<path class="d-arrow d-dashed" d="M 342 398 L 478 398" marker-end="url(#p3c2-database-en-head)"/>
+<text class="d-sub" x="442" y="388" text-anchor="middle">synchronous</text>
+<rect class="d-strip" x="40" y="462" width="680" height="30" rx="8"/>
+<text class="d-sub" x="380" y="481" text-anchor="middle">Subnet group coe-abc-db of private1 and private2</text>
+</svg>

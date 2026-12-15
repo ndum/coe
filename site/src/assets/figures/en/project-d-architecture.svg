@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 536" role="img" aria-labelledby="project-d-architecture-en-title project-d-architecture-en-desc">
+<title id="project-d-architecture-en-title">Operation in us-east-1, copies and standby in us-west-2</title>
+<desc id="project-d-architecture-en-desc">On the left is us-east-1 with the operation that runs in every session. The portal runs with two tasks on Fargate behind the load balancer coe-abc-alb. It keeps its data in the database coe-abc-db with seven days of backups, in the table coe-abc-events with PITR and in the bucket coe-abc-files-&lt;account&gt; with versioning. Its image lives in the repository coe-abc-portal. On the right is us-west-2, which receives copies all the time. RDS copies the backups of the database with their transaction logs and keeps the newest restorable time for one day. The table is a global table, and its replica in us-west-2 takes in every change and writes its own changes back. S3 replicates every new file into the bucket coe-abc-files-west-&lt;account&gt;, and ECR replicates every new image into the repository coe-abc-portal in us-west-2. At the top right, drawn dashed, are the portal and the database of the standby. They come from the copies with tofu apply, and only in an emergency. The two root modules are at the bottom. The root module primary keeps its state in the bucket coe-abc-tfstate-&lt;account&gt; in us-east-1, and the root module standby keeps its state in the bucket coe-abc-tfstate-west-&lt;account&gt; in us-west-2. Notice that the standby needs nothing from us-east-1, not even its state.</desc>
+<defs><marker id="project-d-architecture-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="project-d-architecture-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="1040" height="536" rx="14"/>
+<rect class="d-band d-band-2" x="16" y="16" width="440" height="504" rx="12"/>
+<text class="d-label d-label-blue" x="32" y="40" text-anchor="start">US-EAST-1, OPERATION</text>
+<text class="d-meta" x="32" y="56" text-anchor="start">runs in every session</text>
+<rect class="d-band d-band-3" x="584" y="16" width="440" height="504" rx="12"/>
+<text class="d-label d-label-violet" x="600" y="40" text-anchor="start">US-WEST-2, STANDBY</text>
+<text class="d-meta" x="600" y="56" text-anchor="start">copies all the time, portal only in an emergency</text>
+<rect class="d-shadow" x="56" y="93.5" width="360" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="56" y="92" width="360" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(68 109) scale(0.75)"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>
+<text class="d-title" x="96" y="115" text-anchor="start">Portal on Fargate</text>
+<text class="d-sub" x="96" y="131" text-anchor="start">two tasks behind coe-abc-alb</text>
+<rect class="d-shadow" x="56" y="165.5" width="360" height="52" rx="10"/>
+<rect class="d-tile" x="56" y="164" width="360" height="52" rx="10"/>
+<g class="d-icon" transform="translate(68 181) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title" x="96" y="187" text-anchor="start">Database coe-abc-db</text>
+<text class="d-sub" x="96" y="203" text-anchor="start">RDS, 7 days of backups</text>
+<rect class="d-shadow" x="56" y="237.5" width="360" height="52" rx="10"/>
+<rect class="d-tile" x="56" y="236" width="360" height="52" rx="10"/>
+<g class="d-icon" transform="translate(68 253) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title" x="96" y="259" text-anchor="start">Table coe-abc-events</text>
+<text class="d-sub" x="96" y="275" text-anchor="start">DynamoDB with PITR</text>
+<rect class="d-shadow" x="56" y="309.5" width="360" height="52" rx="10"/>
+<rect class="d-tile" x="56" y="308" width="360" height="52" rx="10"/>
+<g class="d-icon" transform="translate(68 325) scale(0.75)"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h.01M11 14h6"/></g>
+<text class="d-title" x="96" y="331" text-anchor="start">Bucket of the files</text>
+<text class="d-code" x="96" y="347" text-anchor="start">coe-abc-files-&lt;account&gt;</text>
+<rect class="d-shadow" x="56" y="381.5" width="360" height="52" rx="10"/>
+<rect class="d-tile" x="56" y="380" width="360" height="52" rx="10"/>
+<g class="d-icon" transform="translate(68 397) scale(0.75)"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-6 2-10.5 5"/></g>
+<text class="d-title" x="96" y="403" text-anchor="start">Repository coe-abc-portal</text>
+<text class="d-sub" x="96" y="419" text-anchor="start">image of the portal</text>
+<rect class="d-shadow" x="56" y="453.5" width="360" height="52" rx="10"/>
+<rect class="d-tile" x="56" y="452" width="360" height="52" rx="10"/>
+<g class="d-icon" transform="translate(68 469) scale(0.75)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g>
+<text class="d-title" x="96" y="475" text-anchor="start">Root module primary</text>
+<text class="d-code" x="96" y="491" text-anchor="start">coe-abc-tfstate-&lt;account&gt;</text>
+<path class="d-line d-line-violet d-dashed" d="M 612 82 L 996 82 L 996 154 L 612 154 L 612 82"/>
+<rect class="d-shadow" x="624" y="93.5" width="360" height="52" rx="10"/>
+<rect class="d-tile" x="624" y="92" width="360" height="52" rx="10"/>
+<g class="d-icon" transform="translate(636 109) scale(0.75)"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></g>
+<text class="d-title" x="664" y="115" text-anchor="start">Portal and database</text>
+<text class="d-sub" x="664" y="131" text-anchor="start">come with tofu apply in an emergency</text>
+<rect class="d-tag d-tag-violet" x="880" y="73" width="99" height="18" rx="9"/>
+<text class="d-tag-text d-tag-text-violet" x="929.5" y="85.5" text-anchor="middle">emergency only</text>
+<rect class="d-shadow" x="624" y="165.5" width="360" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="624" y="164" width="360" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(636 181) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<text class="d-title" x="664" y="187" text-anchor="start">Copied backups</text>
+<text class="d-sub" x="664" y="203" text-anchor="start">newest restorable time, 1 day</text>
+<rect class="d-shadow" x="624" y="237.5" width="360" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="624" y="236" width="360" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(636 253) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title" x="664" y="259" text-anchor="start">Replica coe-abc-events</text>
+<text class="d-sub" x="664" y="275" text-anchor="start">also writes back</text>
+<rect class="d-shadow" x="624" y="309.5" width="360" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="624" y="308" width="360" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(636 325) scale(0.75)"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h.01M11 14h6"/></g>
+<text class="d-title" x="664" y="331" text-anchor="start">Bucket of the copies</text>
+<text class="d-code" x="664" y="347" text-anchor="start">coe-abc-files-west-&lt;account&gt;</text>
+<rect class="d-shadow" x="624" y="381.5" width="360" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="624" y="380" width="360" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(636 397) scale(0.75)"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-6 2-10.5 5"/></g>
+<text class="d-title" x="664" y="403" text-anchor="start">Repository coe-abc-portal</text>
+<text class="d-sub" x="664" y="419" text-anchor="start">copy of the image</text>
+<rect class="d-shadow" x="624" y="453.5" width="360" height="52" rx="10"/>
+<rect class="d-tile" x="624" y="452" width="360" height="52" rx="10"/>
+<g class="d-icon" transform="translate(636 469) scale(0.75)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g>
+<text class="d-title" x="664" y="475" text-anchor="start">Root module standby</text>
+<text class="d-code" x="664" y="491" text-anchor="start">coe-abc-tfstate-west-&lt;account&gt;</text>
+<text class="d-sub" x="520" y="182" text-anchor="middle">backups with logs</text>
+<path class="d-arrow d-arrow-accent" d="M 416 190 L 622 190" marker-end="url(#project-d-architecture-en-head-accent)"/>
+<text class="d-sub" x="520" y="250" text-anchor="middle">global table</text>
+<path class="d-arrow d-arrow-accent" d="M 416 258 L 622 258" marker-end="url(#project-d-architecture-en-head-accent)"/>
+<path class="d-arrow d-arrow-accent" d="M 624 266 L 418 266" marker-end="url(#project-d-architecture-en-head-accent)"/>
+<text class="d-sub" x="520" y="326" text-anchor="middle">S3 replication</text>
+<path class="d-arrow d-arrow-accent" d="M 416 334 L 622 334" marker-end="url(#project-d-architecture-en-head-accent)"/>
+<text class="d-sub" x="520" y="398" text-anchor="middle">ECR replication</text>
+<path class="d-arrow d-arrow-accent" d="M 416 406 L 622 406" marker-end="url(#project-d-architecture-en-head-accent)"/>
+<text class="d-sub" x="520" y="482" text-anchor="middle">separate states</text>
+<path class="d-line d-dashed" d="M 984 190 L 1008 190"/>
+<path class="d-line d-dashed" d="M 984 262 L 1008 262"/>
+<path class="d-line d-dashed" d="M 984 334 L 1008 334"/>
+<path class="d-arrow d-dashed" d="M 984 406 L 1008 406 L 1008 118 L 998 118" marker-end="url(#project-d-architecture-en-head)"/>
+</svg>

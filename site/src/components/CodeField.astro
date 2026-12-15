@@ -1,0 +1,156 @@
+---
+// The field «Dein Kürzel» / "Your code". The pages write the example code abc in their commands,
+// scripts/code-field.js shows the code of the student in its place and keeps it in the browser.
+// The texts of the messages live here as data attributes, so that one file holds both languages.
+const english = Astro.locals.starlightRoute.lang.startsWith('en');
+const text = english
+  ? {
+      label: 'Your code',
+      hint: 'Commands show your code instead of abc.',
+      start: 'Your code must start with a letter.',
+      chars: 'Only letters a to z and digits are allowed.',
+      short: 'Your code needs at least two characters.',
+      long: 'Your code can have at most twelve characters.',
+    }
+  : {
+      label: 'Dein Kürzel',
+      hint: 'Die Befehle zeigen dein Kürzel statt abc.',
+      start: 'Das Kürzel muss mit einem Buchstaben beginnen.',
+      chars: 'Erlaubt sind nur Buchstaben von a bis z und Ziffern.',
+      short: 'Das Kürzel braucht mindestens zwei Zeichen.',
+      long: 'Das Kürzel darf höchstens zwölf Zeichen haben.',
+    };
+---
+
+<lt-code-field data-start={text.start} data-chars={text.chars} data-short={text.short} data-long={text.long}>
+  <label>
+    <span class="lt-code-label">{text.label}</span>
+    <input
+      type="text"
+      placeholder="abc"
+      title={text.hint}
+      autocomplete="off"
+      autocapitalize="none"
+      autocorrect="off"
+      spellcheck="false"
+      enterkeyhint="done"
+    />
+  </label>
+  <span class="lt-code-hint sr-only">{text.hint}</span>
+  <span class="lt-code-message" role="status"></span>
+</lt-code-field>
+
+<script>
+  import '../scripts/code-field.js';
+</script>
+
+<style>
+  lt-code-field {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--sl-color-gray-2);
+    white-space: nowrap;
+  }
+  input {
+    /* Twelve characters, the longest code, fit without scrolling */
+    width: calc(12ch + 1rem + 2px);
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background-color: var(--sl-color-black);
+    color: var(--sl-color-white);
+    /* At least 16 px on phones, a smaller field makes iOS zoom into the page on focus */
+    font: 1rem var(--__sl-font-mono, monospace);
+  }
+  input::placeholder {
+    color: var(--sl-color-gray-3);
+    opacity: 1;
+  }
+  input:hover {
+    border-color: var(--sl-color-gray-2);
+  }
+  input:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: 1px;
+  }
+  input[aria-invalid='true'] {
+    border-color: var(--sl-color-red);
+  }
+  /* The message stays in the page while it is empty, so that screen readers announce it when it fills */
+  .lt-code-message {
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-red-high);
+  }
+  /* In the mobile menu the message wraps below the field without widening it, so the field keeps its place */
+  .lt-code-message:not(:empty) {
+    flex-basis: 100%;
+    margin-top: 0.4rem;
+    contain: inline-size;
+  }
+
+  /* In the header the message hangs below the field, so the header keeps its height */
+  @media (min-width: 50rem) {
+    label {
+      font-size: var(--sl-text-sm);
+    }
+    input {
+      font-size: var(--sl-text-sm);
+    }
+    .lt-code-message:not(:empty) {
+      contain: none;
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      inset-inline-end: 0;
+      width: max-content;
+      max-width: 24rem;
+      margin: 0;
+      padding: 0.4rem 0.6rem;
+      border: 1px solid var(--sl-color-red);
+      border-radius: 0.5rem;
+      background-color: var(--sl-color-bg-nav);
+      box-shadow: var(--sl-shadow-md);
+    }
+  }
+
+  /* Starlight fills the header of a narrow desktop window. There the label is only read out and the
+     tooltip of the field explains it, the field gets narrower and below 60rem the search shows only its
+     icon, as it does on a phone */
+  @media (min-width: 50rem) and (max-width: 66rem) {
+    .lt-code-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+    input {
+      width: calc(10ch + 1rem + 2px);
+    }
+  }
+  @media (min-width: 50rem) and (max-width: 60rem) {
+    input {
+      width: calc(7ch + 1rem + 2px);
+    }
+    :global(site-search button[data-open-modal] > :not(svg)) {
+      display: none;
+    }
+  }
+
+  /* Without JavaScript the field could not change anything */
+  @media (scripting: none) {
+    lt-code-field {
+      display: none;
+    }
+  }
+</style>

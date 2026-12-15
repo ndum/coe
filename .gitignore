@@ -1,0 +1,42 @@
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.cache/
+coverage/
+playwright-report/
+test-results/
+
+# Editors and operating systems
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+
+# OpenTofu state and providers, the state can hold passwords and keys
+.terraform/
+*.tfstate
+*.tfstate.*
+# The examples pin no provider, every student gets a lock file of their own
+examples/tofu/.terraform.lock.hcl
+# OpenTofu packs the functions of part 6 into these archives on every plan
+examples/tofu/modules/functions/build/
+
+# Python bytecode
+__pycache__/

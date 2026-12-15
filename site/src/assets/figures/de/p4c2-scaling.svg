@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 398" role="img" aria-labelledby="p4c2-scaling-de-title p4c2-scaling-de-desc">
+<title id="p4c2-scaling-de-title">Wie die Gruppe wächst, Instanzen ersetzt und Alarm schlägt</title>
+<desc id="p4c2-scaling-de-desc">Oben links liefern die Instanzen der Gruppe jede Minute ihre CPU an CloudWatch. Daraus entscheiden die beiden Alarme der Richtlinie, AlarmHigh und AlarmLow. Sie lösen die Richtlinie cpu-50 mit Target Tracking und dem Ziel von 50 Prozent aus, die den Wunsch der Auto Scaling Group setzt. Die Gruppe in der Mitte startet Instanzen aus der Startvorlage und ersetzt kranke, zwischen Minimum 2 und Maximum 4. Links in der Mitte fragt die Zielgruppe die Instanzen mit /healthz ab und meldet kranke Instanzen an die Gruppe. Unten zählt der Alarm coe-abc-unhealthy die kranken Ziele und benachrichtigt das Topic coe-abc-alerts von SNS, das eine Mail an dich schickt. Achte darauf, dass die Gruppe kranke Instanzen ohne den Alarm ersetzt, der Alarm meldet nur, dass es geschehen ist.</desc>
+<defs><marker id="p4c2-scaling-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p4c2-scaling-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="760" height="398" rx="14"/>
+<rect class="d-shadow" x="24" y="25.5" width="210" height="56" rx="10"/>
+<rect class="d-tile d-tile-accent" x="24" y="24" width="210" height="56" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(36 43) scale(0.75)"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text class="d-title" x="64" y="49" text-anchor="start">Instanzen</text>
+<text class="d-sub" x="64" y="65" text-anchor="start">2 bis 4 mit dem Portal</text>
+<rect class="d-shadow" x="275" y="25.5" width="210" height="56" rx="10"/>
+<rect class="d-tile" x="275" y="24" width="210" height="56" rx="10"/>
+<g class="d-icon" transform="translate(287 43) scale(0.75)"><path d="M4 20h16"/><path d="M7 16v-4M12 16V8M17 16v-7"/></g>
+<text class="d-title" x="315" y="49" text-anchor="start">CloudWatch</text>
+<text class="d-sub" x="315" y="65" text-anchor="start">mittlere CPU pro Minute</text>
+<rect class="d-shadow" x="526" y="25.5" width="210" height="56" rx="10"/>
+<rect class="d-tile" x="526" y="24" width="210" height="56" rx="10"/>
+<g class="d-icon" transform="translate(538 43) scale(0.75)"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g>
+<text class="d-title" x="566" y="49" text-anchor="start">Alarme der Richtlinie</text>
+<text class="d-sub" x="566" y="65" text-anchor="start">AlarmHigh und AlarmLow</text>
+<rect class="d-shadow" x="526" y="151.5" width="210" height="56" rx="10"/>
+<rect class="d-tile" x="526" y="150" width="210" height="56" rx="10"/>
+<g class="d-icon" transform="translate(538 169) scale(0.75)"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6l2.3 1.8M17.5 16.2l2.3 1.8M4.2 18l2.3-1.8M17.5 7.8 19.8 6M2.5 12h3M18.5 12h3"/></g>
+<text class="d-title" x="566" y="175" text-anchor="start">Richtlinie cpu-50</text>
+<text class="d-sub" x="566" y="191" text-anchor="start">Target Tracking, Ziel 50 %</text>
+<rect class="d-shadow" x="275" y="151.5" width="210" height="56" rx="10"/>
+<rect class="d-tile d-tile-accent" x="275" y="150" width="210" height="56" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(287 169) scale(0.75)"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.3h-4.3M5.5 21v-4.3h4.3"/></g>
+<text class="d-title" x="315" y="175" text-anchor="start">Auto Scaling Group</text>
+<text class="d-sub" x="315" y="191" text-anchor="start">Minimum 2, Maximum 4</text>
+<rect class="d-shadow" x="24" y="151.5" width="210" height="56" rx="10"/>
+<rect class="d-tile" x="24" y="150" width="210" height="56" rx="10"/>
+<g class="d-icon" transform="translate(36 169) scale(0.75)"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></g>
+<text class="d-title" x="64" y="175" text-anchor="start">Zielgruppe</text>
+<text class="d-sub" x="64" y="191" text-anchor="start">Health Check /healthz</text>
+<rect class="d-shadow" x="24" y="277.5" width="210" height="56" rx="10"/>
+<rect class="d-tile" x="24" y="276" width="210" height="56" rx="10"/>
+<g class="d-icon" transform="translate(36 295) scale(0.75)"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g>
+<text class="d-title" x="64" y="301" text-anchor="start">Alarm</text>
+<text class="d-sub" x="64" y="317" text-anchor="start">coe-abc-unhealthy</text>
+<rect class="d-shadow" x="275" y="277.5" width="210" height="56" rx="10"/>
+<rect class="d-tile" x="275" y="276" width="210" height="56" rx="10"/>
+<g class="d-icon" transform="translate(287 295) scale(0.75)"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.3h-4.3M5.5 21v-4.3h4.3"/></g>
+<text class="d-title" x="315" y="301" text-anchor="start">Topic von SNS</text>
+<text class="d-sub" x="315" y="317" text-anchor="start">coe-abc-alerts</text>
+<rect class="d-shadow" x="526" y="277.5" width="210" height="56" rx="10"/>
+<rect class="d-tile" x="526" y="276" width="210" height="56" rx="10"/>
+<g class="d-icon" transform="translate(538 295) scale(0.75)"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g>
+<text class="d-title" x="566" y="301" text-anchor="start">Mail</text>
+<text class="d-sub" x="566" y="317" text-anchor="start">an dich</text>
+<path class="d-arrow d-arrow-accent" d="M 234 52 L 273 52" marker-end="url(#p4c2-scaling-de-head-accent)"/>
+<text class="d-sub" x="242" y="42" text-anchor="start">CPU</text>
+<path class="d-arrow d-arrow-accent" d="M 485 52 L 524 52" marker-end="url(#p4c2-scaling-de-head-accent)"/>
+<path class="d-arrow d-arrow-accent" d="M 631 80 L 631 148" marker-end="url(#p4c2-scaling-de-head-accent)"/>
+<text class="d-sub" x="641" y="118" text-anchor="start">löst aus</text>
+<path class="d-arrow d-arrow-accent" d="M 586 206 L 586 238 L 425 238 L 425 208" marker-end="url(#p4c2-scaling-de-head-accent)"/>
+<text class="d-sub" x="433" y="230" text-anchor="start">setzt Wunsch</text>
+<path class="d-arrow d-arrow-accent" d="M 380 150 L 380 112 L 174 112 L 174 82" marker-end="url(#p4c2-scaling-de-head-accent)"/>
+<text class="d-sub" x="184" y="104" text-anchor="start">startet und ersetzt</text>
+<path class="d-arrow d-dashed" d="M 64 150 L 64 82" marker-end="url(#p4c2-scaling-de-head)"/>
+<path class="d-arrow" d="M 214 206 L 214 238 L 335 238 L 335 208" marker-end="url(#p4c2-scaling-de-head)"/>
+<text class="d-sub" x="222" y="230" text-anchor="start">meldet krank</text>
+<path class="d-arrow" d="M 84 206 L 84 274" marker-end="url(#p4c2-scaling-de-head)"/>
+<text class="d-sub" x="94" y="262" text-anchor="start">zählt kranke Ziele</text>
+<path class="d-arrow" d="M 234 304 L 273 304" marker-end="url(#p4c2-scaling-de-head)"/>
+<path class="d-arrow" d="M 485 304 L 524 304" marker-end="url(#p4c2-scaling-de-head)"/>
+<rect class="d-strip" x="24" y="352" width="712" height="30" rx="8"/>
+<text class="d-sub" x="380" y="371" text-anchor="middle">Oben passt Target Tracking die Zahl der Instanzen an die Last an, unten meldet ein Alarm kranke Ziele</text>
+</svg>

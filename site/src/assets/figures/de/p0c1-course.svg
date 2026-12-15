@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" role="img" aria-labelledby="p0c1-course-de-title p0c1-course-de-desc">
+<title id="p0c1-course-de-title">Der Weg durch das Praktikum</title>
+<desc id="p0c1-course-de-desc">Der Weg durch das Praktikum in drei Stufen. Oben steht der Pflichtteil mit acht Teilen von 0 Start bis 7 Betrieb. Jeder Teil schliesst mit einem Auftrag ab, der bestanden oder nicht bestanden ist. Darunter steht das Projekt mit den vier Ideen A bis D und dem eigenen Projekt, das die Lehrperson bewilligt. Das Projekt bekommt eine Note. Zuunterst steht das Resultat besucht, wenn alle Aufträge bestanden sind und die Projektnote mindestens 4,0 beträgt. Achte darauf, dass nur das Projekt eine Note bekommt.</desc>
+<defs><marker id="p0c1-course-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p0c1-course-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="760" height="480" rx="14"/>
+<rect class="d-band d-band-1" x="16" y="16" width="728" height="196" rx="12"/>
+<text class="d-label" x="32" y="40" text-anchor="start">PFLICHTTEIL</text>
+<text class="d-meta" x="32" y="56" text-anchor="start">acht Teile, jeder schliesst mit einem Auftrag ab, bestanden oder nicht bestanden</text>
+<rect class="d-shadow" x="32" y="73.5" width="162" height="56" rx="10"/>
+<rect class="d-tile d-tile-accent" x="32" y="72" width="162" height="56" rx="10"/>
+<text class="d-title" x="113" y="97" text-anchor="middle">Teil 0</text>
+<text class="d-sub" x="113" y="113" text-anchor="middle">Start</text>
+<rect class="d-shadow" x="210" y="73.5" width="162" height="56" rx="10"/>
+<rect class="d-tile" x="210" y="72" width="162" height="56" rx="10"/>
+<text class="d-title" x="291" y="97" text-anchor="middle">Teil 1</text>
+<text class="d-sub" x="291" y="113" text-anchor="middle">Grundlagen</text>
+<rect class="d-shadow" x="388" y="73.5" width="162" height="56" rx="10"/>
+<rect class="d-tile" x="388" y="72" width="162" height="56" rx="10"/>
+<text class="d-title" x="469" y="97" text-anchor="middle">Teil 2</text>
+<text class="d-sub" x="469" y="113" text-anchor="middle">Netzwerk und Compute</text>
+<rect class="d-shadow" x="566" y="73.5" width="162" height="56" rx="10"/>
+<rect class="d-tile" x="566" y="72" width="162" height="56" rx="10"/>
+<text class="d-title" x="647" y="97" text-anchor="middle">Teil 3</text>
+<text class="d-sub" x="647" y="113" text-anchor="middle">Speicher und Datenbanken</text>
+<rect class="d-shadow" x="32" y="141.5" width="162" height="56" rx="10"/>
+<rect class="d-tile" x="32" y="140" width="162" height="56" rx="10"/>
+<text class="d-title" x="113" y="165" text-anchor="middle">Teil 4</text>
+<text class="d-sub" x="113" y="181" text-anchor="middle">Skalierung</text>
+<rect class="d-shadow" x="210" y="141.5" width="162" height="56" rx="10"/>
+<rect class="d-tile" x="210" y="140" width="162" height="56" rx="10"/>
+<text class="d-title" x="291" y="165" text-anchor="middle">Teil 5</text>
+<text class="d-sub" x="291" y="181" text-anchor="middle">Infrastruktur als Code</text>
+<rect class="d-shadow" x="388" y="141.5" width="162" height="56" rx="10"/>
+<rect class="d-tile" x="388" y="140" width="162" height="56" rx="10"/>
+<text class="d-title" x="469" y="165" text-anchor="middle">Teil 6</text>
+<text class="d-sub" x="469" y="181" text-anchor="middle">Container und Serverless</text>
+<rect class="d-shadow" x="566" y="141.5" width="162" height="56" rx="10"/>
+<rect class="d-tile" x="566" y="140" width="162" height="56" rx="10"/>
+<text class="d-title" x="647" y="165" text-anchor="middle">Teil 7</text>
+<text class="d-sub" x="647" y="181" text-anchor="middle">Betrieb</text>
+<path class="d-arrow d-arrow-accent" d="M 380 212 L 380 246" marker-end="url(#p0c1-course-de-head-accent)"/>
+<rect class="d-band d-band-2" x="16" y="248" width="728" height="124" rx="12"/>
+<text class="d-label d-label-blue" x="32" y="272" text-anchor="start">PROJEKT</text>
+<text class="d-meta" x="32" y="288" text-anchor="start">eine Idee oder ein eigenes Projekt, mit Note</text>
+<rect class="d-shadow" x="32" y="301.5" width="130" height="56" rx="10"/>
+<rect class="d-tile" x="32" y="300" width="130" height="56" rx="10"/>
+<text class="d-title" x="97" y="325" text-anchor="middle">Idee A</text>
+<text class="d-sub" x="97" y="341" text-anchor="middle">Webshop</text>
+<rect class="d-shadow" x="174" y="301.5" width="130" height="56" rx="10"/>
+<rect class="d-tile" x="174" y="300" width="130" height="56" rx="10"/>
+<text class="d-title" x="239" y="325" text-anchor="middle">Idee B</text>
+<text class="d-sub" x="239" y="341" text-anchor="middle">Belege</text>
+<rect class="d-shadow" x="316" y="301.5" width="130" height="56" rx="10"/>
+<rect class="d-tile" x="316" y="300" width="130" height="56" rx="10"/>
+<text class="d-title" x="381" y="325" text-anchor="middle">Idee C</text>
+<text class="d-sub" x="381" y="341" text-anchor="middle">Serverless</text>
+<rect class="d-shadow" x="458" y="301.5" width="130" height="56" rx="10"/>
+<rect class="d-tile" x="458" y="300" width="130" height="56" rx="10"/>
+<text class="d-title" x="523" y="325" text-anchor="middle">Idee D</text>
+<text class="d-sub" x="523" y="341" text-anchor="middle">zwei Regionen</text>
+<rect class="d-shadow" x="600" y="301.5" width="130" height="56" rx="10"/>
+<rect class="d-tile" x="600" y="300" width="130" height="56" rx="10"/>
+<text class="d-title" x="665" y="325" text-anchor="middle">Eigenes</text>
+<text class="d-sub" x="665" y="341" text-anchor="middle">mit Bewilligung</text>
+<path class="d-arrow d-arrow-accent" d="M 380 372 L 380 406" marker-end="url(#p0c1-course-de-head-accent)"/>
+<rect class="d-shadow" x="220" y="409.5" width="320" height="56" rx="10"/>
+<rect class="d-tile d-tile-accent" x="220" y="408" width="320" height="56" rx="10"/>
+<text class="d-title" x="380" y="433" text-anchor="middle">besucht</text>
+<text class="d-sub" x="380" y="449" text-anchor="middle">alle Aufträge bestanden, Projektnote ab 4,0</text>
+</svg>

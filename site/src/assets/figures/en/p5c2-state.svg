@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 304" role="img" aria-labelledby="p5c2-state-en-title p5c2-state-en-desc">
+<title id="p5c2-state-en-title">How OpenTofu compares code, state and AWS</title>
+<desc id="p5c2-state-en-desc">On the left is the code, the files ending in .tf in the hand-in repo. It describes the desired state. In the middle, OpenTofu on the laptop reads the code and plans with plan what to do. On the right are the resources in us-east-1. OpenTofu calls the APIs of AWS there and reads the actual state back. Below OpenTofu is the bucket coe-abc-tfstate with your account ID. It holds the state with all its versions, OpenTofu reads it before every run and writes it again afterwards. During a run, the file .tflock locks the state against other runs. A dashed line connects the state with the resources, because it knows the ID at AWS for every address in the code. Notice that the state lives in the bucket, not in the Git repo.</desc>
+<defs><marker id="p5c2-state-en-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p5c2-state-en-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="760" height="304" rx="14"/>
+<rect class="d-shadow" x="24" y="41.5" width="180" height="56" rx="10"/>
+<rect class="d-tile" x="24" y="40" width="180" height="56" rx="10"/>
+<g class="d-icon" transform="translate(36 59) scale(0.75)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g>
+<text class="d-title" x="64" y="65" text-anchor="start">Code</text>
+<text class="d-sub" x="64" y="81" text-anchor="start">*.tf in the hand-in repo</text>
+<rect class="d-shadow" x="290" y="41.5" width="180" height="56" rx="10"/>
+<rect class="d-tile d-tile-accent" x="290" y="40" width="180" height="56" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(302 59) scale(0.75)"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6l2.3 1.8M17.5 16.2l2.3 1.8M4.2 18l2.3-1.8M17.5 7.8 19.8 6M2.5 12h3M18.5 12h3"/></g>
+<text class="d-title" x="330" y="65" text-anchor="start">OpenTofu</text>
+<text class="d-sub" x="330" y="81" text-anchor="start">plan and apply</text>
+<rect class="d-shadow" x="556" y="41.5" width="180" height="56" rx="10"/>
+<rect class="d-tile" x="556" y="40" width="180" height="56" rx="10"/>
+<g class="d-icon" transform="translate(568 59) scale(0.75)"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></g>
+<text class="d-title" x="596" y="65" text-anchor="start">AWS in us-east-1</text>
+<text class="d-sub" x="596" y="81" text-anchor="start">resources with IDs</text>
+<path class="d-arrow d-arrow-accent" d="M 204 68 L 288 68" marker-end="url(#p5c2-state-en-head-accent)"/>
+<text class="d-sub" x="247" y="60" text-anchor="middle">desired</text>
+<path class="d-arrow d-arrow-accent" d="M 470 58 L 554 58" marker-end="url(#p5c2-state-en-head-accent)"/>
+<text class="d-sub" x="513" y="48" text-anchor="middle">calls APIs</text>
+<path class="d-arrow" d="M 556 82 L 472 82" marker-end="url(#p5c2-state-en-head)"/>
+<text class="d-sub" x="513" y="98" text-anchor="middle">actual</text>
+<rect class="d-shadow" x="250" y="171.5" width="260" height="64" rx="10"/>
+<rect class="d-tile" x="250" y="170" width="260" height="64" rx="10"/>
+<g class="d-icon" transform="translate(262 193) scale(0.75)"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h.01M11 14h6"/></g>
+<text class="d-title" x="290" y="192" text-anchor="start">Bucket for the state</text>
+<text class="d-sub" x="290" y="207" text-anchor="start">versions, lock .tflock</text>
+<text class="d-code" x="290" y="222" text-anchor="start">coe-abc-tfstate-&lt;account ID&gt;</text>
+<path class="d-arrow" d="M 350 96 L 350 168" marker-end="url(#p5c2-state-en-head)"/>
+<text class="d-sub" x="342" y="138" text-anchor="end">reads the state</text>
+<path class="d-arrow d-arrow-accent" d="M 410 170 L 410 98" marker-end="url(#p5c2-state-en-head-accent)"/>
+<text class="d-sub" x="418" y="138" text-anchor="start">writes it again</text>
+<path class="d-line d-dashed" d="M 510 202 L 646 202 L 646 96"/>
+<text class="d-sub" x="578" y="196" text-anchor="middle">address › ID</text>
+<rect class="d-strip" x="24" y="258" width="712" height="30" rx="8"/>
+<text class="d-sub" x="380" y="277" text-anchor="middle">plan compares desired, state and actual, apply brings the resources in line and writes the state again</text>
+</svg>

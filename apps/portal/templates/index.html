@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block main %}
+  <h1>{{ t.announcements }}</h1>
+  {% for item in announcements %}
+    <article>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.body }}</p>
+      <small>{{ item.created[:16] | replace("T", " ") }} UTC</small>
+    </article>
+  {% else %}
+    <p>{{ t.no_announcements }}</p>
+  {% endfor %}
+  <form method="post">
+    <label>{{ t.title }} <input name="title" maxlength="120" required></label>
+    <label>{{ t.text }} <textarea name="body" rows="3" maxlength="2000" required></textarea></label>
+    <button>{{ t.publish }}</button>
+  </form>
+  {% if events %}
+    <h2>{{ t.events }}</h2>
+    <table>
+      {% for event in events %}
+        <tr><td>{{ event.at[11:19] }}</td><td>{{ event.type }}</td><td>{{ event.detail }}</td><td><small>{{ event.source }}</small></td></tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" role="img" aria-labelledby="p0c3-workplace-de-title p0c3-workplace-de-desc">
+<title id="p0c3-workplace-de-title">Dein Arbeitsplatz</title>
+<desc id="p0c3-workplace-de-desc">Dein Arbeitsplatz mit drei Orten. Links ist der Laptop mit VS Code und den Werkzeugen des Kurses. Das Hilfsskript coe-creds.py schreibt die Schlüssel aus AWS Details als Profil coe, mit dem die AWS CLI und OpenTofu arbeiten. Rechts ist das Learner Lab mit deinem AWS-Konto in us-east-1 und CloudShell, in dem das Kursrepo und die Checks liegen. Den Bericht eines Checks lädst du auf den Laptop und gibst ihn mit Git in deinem Abgabe-Repo ab, das unten liegt. Achte darauf, dass die Schlüssel nur bis zum Ende der Sitzung gelten.</desc>
+<defs><marker id="p0c3-workplace-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p0c3-workplace-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="760" height="380" rx="14"/>
+<rect class="d-band d-band-2" x="16" y="16" width="364" height="252" rx="12"/>
+<text class="d-label d-label-blue" x="32" y="40" text-anchor="start">LAPTOP</text>
+<text class="d-meta" x="32" y="56" text-anchor="start">VS Code, unter Windows Git Bash</text>
+<rect class="d-shadow" x="32" y="73.5" width="332" height="52" rx="10"/>
+<rect class="d-tile" x="32" y="72" width="332" height="52" rx="10"/>
+<g class="d-icon" transform="translate(44 89) scale(0.75)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g>
+<text class="d-title" x="72" y="95" text-anchor="start">coe-creds.py</text>
+<text class="d-code" x="72" y="111" text-anchor="start">schreibt das Profil coe</text>
+<rect class="d-shadow" x="32" y="137.5" width="162" height="52" rx="10"/>
+<rect class="d-tile" x="32" y="136" width="162" height="52" rx="10"/>
+<g class="d-icon" transform="translate(44 153) scale(0.75)"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g>
+<text class="d-title" x="72" y="159" text-anchor="start">AWS CLI</text>
+<text class="d-sub" x="72" y="175" text-anchor="start">mit dem Profil coe</text>
+<rect class="d-shadow" x="202" y="137.5" width="162" height="52" rx="10"/>
+<rect class="d-tile" x="202" y="136" width="162" height="52" rx="10"/>
+<g class="d-icon" transform="translate(214 153) scale(0.75)"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6l2.3 1.8M17.5 16.2l2.3 1.8M4.2 18l2.3-1.8M17.5 7.8 19.8 6M2.5 12h3M18.5 12h3"/></g>
+<text class="d-title" x="242" y="159" text-anchor="start">OpenTofu</text>
+<text class="d-sub" x="242" y="175" text-anchor="start">ab Teil 5</text>
+<rect class="d-shadow" x="32" y="201.5" width="162" height="52" rx="10"/>
+<rect class="d-tile" x="32" y="200" width="162" height="52" rx="10"/>
+<g class="d-icon" transform="translate(44 217) scale(0.75)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+<text class="d-title" x="72" y="223" text-anchor="start">Session Manager</text>
+<text class="d-sub" x="72" y="239" text-anchor="start">Plugin, ab Teil 2</text>
+<rect class="d-shadow" x="202" y="201.5" width="162" height="52" rx="10"/>
+<rect class="d-tile" x="202" y="200" width="162" height="52" rx="10"/>
+<g class="d-icon" transform="translate(214 217) scale(0.75)"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-6 2-10.5 5"/></g>
+<text class="d-title" x="242" y="223" text-anchor="start">Git</text>
+<text class="d-sub" x="242" y="239" text-anchor="start">für jede Abgabe</text>
+<rect class="d-band d-band-1" x="440" y="16" width="304" height="252" rx="12"/>
+<text class="d-label" x="456" y="40" text-anchor="start">LEARNER LAB</text>
+<text class="d-meta" x="456" y="56" text-anchor="start">dein AWS-Konto mit Budget</text>
+<rect class="d-shadow" x="456" y="73.5" width="272" height="52" rx="10"/>
+<rect class="d-tile" x="456" y="72" width="272" height="52" rx="10"/>
+<g class="d-icon" transform="translate(468 89) scale(0.75)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g>
+<text class="d-title" x="496" y="95" text-anchor="start">AWS Details</text>
+<text class="d-sub" x="496" y="111" text-anchor="start">Schlüssel der Sitzung, 4 Stunden</text>
+<rect class="d-shadow" x="456" y="137.5" width="272" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="456" y="136" width="272" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(468 153) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></g>
+<text class="d-title" x="496" y="159" text-anchor="start">AWS-Konto</text>
+<text class="d-sub" x="496" y="175" text-anchor="start">us-east-1, Rolle voclabs</text>
+<rect class="d-shadow" x="456" y="201.5" width="272" height="52" rx="10"/>
+<rect class="d-tile" x="456" y="200" width="272" height="52" rx="10"/>
+<g class="d-icon" transform="translate(468 217) scale(0.75)"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></g>
+<text class="d-title" x="496" y="223" text-anchor="start">CloudShell</text>
+<text class="d-sub" x="496" y="239" text-anchor="start">Kursrepo ~/coe und Checks</text>
+<rect class="d-shadow" x="123" y="313.5" width="320" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="123" y="312" width="320" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(135 329) scale(0.75)"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-6 2-10.5 5"/></g>
+<text class="d-title" x="163" y="335" text-anchor="start">Abgabe-Repo coe-abc</text>
+<text class="d-sub" x="163" y="351" text-anchor="start">GitLab der Schule oder GitHub</text>
+<path class="d-arrow d-dashed" d="M 456 98 L 366 98" marker-end="url(#p0c3-workplace-de-head)"/>
+<text class="d-sub" x="411" y="90" text-anchor="middle">kopieren</text>
+<path class="d-arrow d-arrow-accent" d="M 380 162 L 454 162" marker-end="url(#p0c3-workplace-de-head-accent)"/>
+<text class="d-sub" x="417" y="154" text-anchor="middle">API</text>
+<path class="d-arrow" d="M 456 226 L 382 226" marker-end="url(#p0c3-workplace-de-head)"/>
+<text class="d-sub" x="419" y="218" text-anchor="middle">Bericht</text>
+<path class="d-arrow d-arrow-accent" d="M 283 252 L 283 310" marker-end="url(#p0c3-workplace-de-head-accent)"/>
+<text class="d-sub" x="293" y="290" text-anchor="start">git push mit Tag</text>
+</svg>

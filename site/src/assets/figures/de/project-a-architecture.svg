@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 516" role="img" aria-labelledby="project-a-architecture-de-title project-a-architecture-de-desc">
+<title id="project-a-architecture-de-title">Der Webshop in zwei Zonen</title>
+<desc id="project-a-architecture-de-desc">Oben stehen die Kundinnen und Kunden mit ihren Browsern und der Lastgenerator load.py. Sie erreichen den Load Balancer coe-abc-shop. Sein Listener verteilt die Anfragen nach den Gewichten der Gruppen blue und green. Darunter liegen die Zonen us-east-1a und us-east-1b, jede mit drei Subnetzen. Im öffentlichen Subnetz steht das NAT-Gateway der Zone, darüber laden die Server Pakete und den Shop. Im Subnetz des Shops laufen die Server der Gruppe blue mit Version 1.0. Die Gruppe green hat bis zum nächsten Release keine Server, sie ist gestrichelt. Auf dem Subnetz des Shops in us-east-1a liegt im Ausfalltest eine Network ACL, die allen Verkehr sperrt. Im Subnetz der Datenbank von us-east-1a läuft die Datenbank coe-abc-shop, die Server beider Zonen schreiben in sie. In us-east-1b bleibt das Subnetz der Datenbank frei für den Standby der Erweiterung Multi-AZ. Rechts liegt, was für die ganze Region gilt. Das sind Auto Scaling mit dem Zeitplan für den Samstag und Target Tracking, CloudWatch mit drei Alarmen, Dashboard und Logs, Secrets Manager mit dem Passwort der Datenbank und der State im Bucket coe-abc-tfstate-&lt;Konto&gt;.</desc>
+<defs><marker id="project-a-architecture-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="project-a-architecture-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="1040" height="516" rx="14"/>
+<rect class="d-shadow" x="200" y="17.5" width="272" height="48" rx="10"/>
+<rect class="d-tile" x="200" y="16" width="272" height="48" rx="10"/>
+<g class="d-icon" transform="translate(212 31) scale(0.75)"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></g>
+<text class="d-title" x="240" y="37" text-anchor="start">Kundschaft</text>
+<text class="d-sub" x="240" y="53" text-anchor="start">Browser und load.py</text>
+<path class="d-arrow" d="M 336 64 L 336 90" marker-end="url(#project-a-architecture-de-head)"/>
+<rect class="d-shadow" x="32" y="93.5" width="624" height="52" rx="10"/>
+<rect class="d-tile d-tile-accent" x="32" y="92" width="624" height="52" rx="10"/>
+<g class="d-icon d-icon-accent" transform="translate(44 109) scale(0.75)"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></g>
+<text class="d-title" x="72" y="115" text-anchor="start">Load Balancer coe-abc-shop</text>
+<text class="d-sub" x="72" y="131" text-anchor="start">verteilt nach den Gewichten von blue und green</text>
+<rect class="d-band d-band-2" x="16" y="164" width="320" height="336" rx="12"/>
+<text class="d-label d-label-blue" x="32" y="188" text-anchor="start">US-EAST-1A</text>
+<text class="d-meta" x="32" y="212" text-anchor="start">öffentlich 10.0.0.0/24</text>
+<rect class="d-shadow" x="180" y="223.5" width="132" height="48" rx="10"/>
+<rect class="d-tile" x="180" y="222" width="132" height="48" rx="10"/>
+<text class="d-title" x="246" y="243" text-anchor="middle">NAT-Gateway</text>
+<text class="d-sub" x="246" y="259" text-anchor="middle">einer pro Zone</text>
+<text class="d-meta" x="32" y="306" text-anchor="start">Shop 10.0.10.0/24</text>
+<rect class="d-shadow" x="40" y="317.5" width="132" height="48" rx="10"/>
+<rect class="d-tile d-tile-accent" x="40" y="316" width="132" height="48" rx="10"/>
+<text class="d-title" x="106" y="337" text-anchor="middle">Server blue</text>
+<text class="d-sub" x="106" y="353" text-anchor="middle">Version 1.0</text>
+<path class="d-line d-line-violet d-dashed" d="M 174 310 L 318 310 L 318 370 L 174 370 L 174 310"/>
+<rect class="d-shadow" x="180" y="317.5" width="132" height="48" rx="10"/>
+<rect class="d-tile d-tile-violet" x="180" y="316" width="132" height="48" rx="10"/>
+<text class="d-title d-title-violet" x="246" y="337" text-anchor="middle">Server green</text>
+<text class="d-sub" x="246" y="353" text-anchor="middle">0 bis zum Release</text>
+<path class="d-arrow d-arrow-accent" d="M 152 144 L 152 314" marker-end="url(#project-a-architecture-de-head-accent)"/>
+<text class="d-meta" x="320" y="420" text-anchor="end">Datenbank 10.0.20.0/24</text>
+<rect class="d-tag d-tag-violet" x="154" y="378" width="164" height="18" rx="9"/>
+<text class="d-tag-text d-tag-text-violet" x="236" y="390.5" text-anchor="middle">Network ACL im Ausfalltest</text>
+<rect class="d-shadow" x="40" y="431.5" width="272" height="48" rx="10"/>
+<rect class="d-tile" x="40" y="430" width="272" height="48" rx="10"/>
+<g class="d-icon" transform="translate(52 445) scale(0.75)"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13"/><path d="M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></g>
+<text class="d-title" x="80" y="451" text-anchor="start">Datenbank coe-abc-shop</text>
+<text class="d-sub" x="80" y="467" text-anchor="start">RDS PostgreSQL, Backups 7 Tage</text>
+<path class="d-arrow" d="M 106 364 L 106 428" marker-end="url(#project-a-architecture-de-head)"/>
+<rect class="d-band d-band-2" x="352" y="164" width="320" height="336" rx="12"/>
+<text class="d-label d-label-blue" x="368" y="188" text-anchor="start">US-EAST-1B</text>
+<text class="d-meta" x="368" y="212" text-anchor="start">öffentlich 10.0.1.0/24</text>
+<rect class="d-shadow" x="516" y="223.5" width="132" height="48" rx="10"/>
+<rect class="d-tile" x="516" y="222" width="132" height="48" rx="10"/>
+<text class="d-title" x="582" y="243" text-anchor="middle">NAT-Gateway</text>
+<text class="d-sub" x="582" y="259" text-anchor="middle">einer pro Zone</text>
+<text class="d-meta" x="368" y="306" text-anchor="start">Shop 10.0.11.0/24</text>
+<rect class="d-shadow" x="376" y="317.5" width="132" height="48" rx="10"/>
+<rect class="d-tile d-tile-accent" x="376" y="316" width="132" height="48" rx="10"/>
+<text class="d-title" x="442" y="337" text-anchor="middle">Server blue</text>
+<text class="d-sub" x="442" y="353" text-anchor="middle">Version 1.0</text>
+<path class="d-line d-line-violet d-dashed" d="M 510 310 L 654 310 L 654 370 L 510 370 L 510 310"/>
+<rect class="d-shadow" x="516" y="317.5" width="132" height="48" rx="10"/>
+<rect class="d-tile d-tile-violet" x="516" y="316" width="132" height="48" rx="10"/>
+<text class="d-title d-title-violet" x="582" y="337" text-anchor="middle">Server green</text>
+<text class="d-sub" x="582" y="353" text-anchor="middle">0 bis zum Release</text>
+<path class="d-arrow d-arrow-accent" d="M 488 144 L 488 314" marker-end="url(#project-a-architecture-de-head-accent)"/>
+<text class="d-meta" x="656" y="420" text-anchor="end">Datenbank 10.0.21.0/24</text>
+<text class="d-sub" x="656" y="458" text-anchor="end">frei für den Standby von Multi-AZ</text>
+<path class="d-arrow" d="M 442 364 L 442 454 L 314 454" marker-end="url(#project-a-architecture-de-head)"/>
+<rect class="d-band d-band-3" x="688" y="164" width="336" height="336" rx="12"/>
+<text class="d-label d-label-violet" x="704" y="188" text-anchor="start">US-EAST-1</text>
+<text class="d-meta" x="704" y="212" text-anchor="start">für beide Zonen</text>
+<rect class="d-shadow" x="704" y="223.5" width="304" height="48" rx="10"/>
+<rect class="d-tile" x="704" y="222" width="304" height="48" rx="10"/>
+<g class="d-icon" transform="translate(716 237) scale(0.75)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<text class="d-title" x="744" y="243" text-anchor="start">Auto Scaling</text>
+<text class="d-sub" x="744" y="259" text-anchor="start">Samstag ab 9.45 drei Server, Ziel 50 % CPU</text>
+<rect class="d-shadow" x="704" y="292.5" width="304" height="48" rx="10"/>
+<rect class="d-tile" x="704" y="291" width="304" height="48" rx="10"/>
+<g class="d-icon" transform="translate(716 306) scale(0.75)"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g>
+<text class="d-title" x="744" y="312" text-anchor="start">CloudWatch</text>
+<text class="d-sub" x="744" y="328" text-anchor="start">drei Alarme, Dashboard, Logs 14 Tage</text>
+<rect class="d-shadow" x="704" y="361.5" width="304" height="48" rx="10"/>
+<rect class="d-tile" x="704" y="360" width="304" height="48" rx="10"/>
+<g class="d-icon" transform="translate(716 375) scale(0.75)"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h9M17.5 12v3.5M20.5 12v2.5"/></g>
+<text class="d-title" x="744" y="381" text-anchor="start">Secrets Manager</text>
+<text class="d-sub" x="744" y="397" text-anchor="start">Passwort der Datenbank</text>
+<rect class="d-shadow" x="704" y="431.5" width="304" height="48" rx="10"/>
+<rect class="d-tile" x="704" y="430" width="304" height="48" rx="10"/>
+<g class="d-icon" transform="translate(716 445) scale(0.75)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g>
+<text class="d-title" x="744" y="451" text-anchor="start">State in S3</text>
+<text class="d-code" x="744" y="467" text-anchor="start">coe-abc-tfstate-&lt;Konto&gt;</text>
+</svg>

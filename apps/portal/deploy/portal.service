@@ -1,0 +1,21 @@
+[Unit]
+Description=Member portal of Wolkenwerk Bern
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=portal
+WorkingDirectory=/opt/portal
+Environment=PORT=80 PORTAL_DATA_DIR=/var/lib/portal PORTAL_DB_CA=/opt/portal/rds-ca.pem
+# Settings of the instance such as PORTAL_OWNER, the minus lets the portal start without the file
+EnvironmentFile=-/etc/portal.env
+ExecStart=/opt/portal/venv/bin/gunicorn
+# Ports below 1024 need root, this capability lets the unprivileged user bind port 80
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+# systemd creates /var/lib/portal for the user portal
+StateDirectory=portal
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

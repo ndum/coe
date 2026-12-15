@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 384" role="img" aria-labelledby="p1c2-responsibility-de-title p1c2-responsibility-de-desc">
+<title id="p1c2-responsibility-de-title">Wer wofür verantwortlich ist</title>
+<desc id="p1c2-responsibility-de-desc">Die geteilte Verantwortung bei drei Diensten in sechs Schichten von den Daten oben bis zu den Rechenzentren unten. Bei EC2 bist du für Daten und Zugriffe, den Code der Anwendung, die installierte Software und das Betriebssystem verantwortlich, AWS für Virtualisierung und Rechenzentren. Bei RDS bist du für Daten und Zugriffe und für Tabellen und Abfragen verantwortlich. AWS aktualisiert die Datenbank-Software in einem Wartungsfenster nach deiner Wahl und betreut alles darunter. Bei Lambda bist du für Daten und Zugriffe und den Code der Funktion verantwortlich, AWS für Laufzeit, Betriebssystem, Virtualisierung und Rechenzentren. Achte darauf, dass Daten und Zugriffe bei jedem Dienst bei dir bleiben.</desc>
+<defs><marker id="p1c2-responsibility-de-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M 0 1 L 9 5 L 0 9 z"/></marker><marker id="p1c2-responsibility-de-head-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head d-head-accent" d="M 0 1 L 9 5 L 0 9 z"/></marker></defs>
+<rect class="d-ground" x="0" y="0" width="760" height="384" rx="14"/>
+<rect class="d-band d-band-1" x="16" y="16" width="232" height="352" rx="12"/>
+<text class="d-label" x="32" y="40" text-anchor="start">EC2</text>
+<text class="d-meta" x="32" y="56" text-anchor="start">eine virtuelle Maschine</text>
+<rect class="d-shadow" x="32" y="73.5" width="200" height="40" rx="10"/>
+<rect class="d-tile d-tile-accent" x="32" y="72" width="200" height="40" rx="10"/>
+<text class="d-title" x="132" y="89" text-anchor="middle">Daten und Zugriffe</text>
+<text class="d-sub" x="132" y="105" text-anchor="middle">du</text>
+<rect class="d-shadow" x="32" y="121.5" width="200" height="40" rx="10"/>
+<rect class="d-tile d-tile-accent" x="32" y="120" width="200" height="40" rx="10"/>
+<text class="d-title" x="132" y="137" text-anchor="middle">Code der Anwendung</text>
+<text class="d-sub" x="132" y="153" text-anchor="middle">du</text>
+<rect class="d-shadow" x="32" y="169.5" width="200" height="40" rx="10"/>
+<rect class="d-tile d-tile-accent" x="32" y="168" width="200" height="40" rx="10"/>
+<text class="d-title" x="132" y="185" text-anchor="middle">Installierte Software</text>
+<text class="d-sub" x="132" y="201" text-anchor="middle">du</text>
+<rect class="d-shadow" x="32" y="217.5" width="200" height="40" rx="10"/>
+<rect class="d-tile d-tile-accent" x="32" y="216" width="200" height="40" rx="10"/>
+<text class="d-title" x="132" y="233" text-anchor="middle">Betriebssystem</text>
+<text class="d-sub" x="132" y="249" text-anchor="middle">du</text>
+<rect class="d-shadow" x="32" y="265.5" width="200" height="40" rx="10"/>
+<rect class="d-tile" x="32" y="264" width="200" height="40" rx="10"/>
+<text class="d-title" x="132" y="281" text-anchor="middle">Virtualisierung</text>
+<text class="d-sub" x="132" y="297" text-anchor="middle">AWS</text>
+<rect class="d-shadow" x="32" y="313.5" width="200" height="40" rx="10"/>
+<rect class="d-tile" x="32" y="312" width="200" height="40" rx="10"/>
+<text class="d-title" x="132" y="329" text-anchor="middle">Rechenzentren</text>
+<text class="d-sub" x="132" y="345" text-anchor="middle">AWS</text>
+<rect class="d-band d-band-1" x="264" y="16" width="232" height="352" rx="12"/>
+<text class="d-label" x="280" y="40" text-anchor="start">RDS</text>
+<text class="d-meta" x="280" y="56" text-anchor="start">eine verwaltete Datenbank</text>
+<rect class="d-shadow" x="280" y="73.5" width="200" height="40" rx="10"/>
+<rect class="d-tile d-tile-accent" x="280" y="72" width="200" height="40" rx="10"/>
+<text class="d-title" x="380" y="89" text-anchor="middle">Daten und Zugriffe</text>
+<text class="d-sub" x="380" y="105" text-anchor="middle">du</text>
+<rect class="d-shadow" x="280" y="121.5" width="200" height="40" rx="10"/>
+<rect class="d-tile d-tile-accent" x="280" y="120" width="200" height="40" rx="10"/>
+<text class="d-title" x="380" y="137" text-anchor="middle">Tabellen und Abfragen</text>
+<text class="d-sub" x="380" y="153" text-anchor="middle">du</text>
+<rect class="d-shadow" x="280" y="169.5" width="200" height="40" rx="10"/>
+<rect class="d-tile" x="280" y="168" width="200" height="40" rx="10"/>
+<text class="d-title" x="380" y="185" text-anchor="middle">Datenbank-Software</text>
+<text class="d-sub" x="380" y="201" text-anchor="middle">AWS, Wartungsfenster wählst du</text>
+<rect class="d-shadow" x="280" y="217.5" width="200" height="40" rx="10"/>
+<rect class="d-tile" x="280" y="216" width="200" height="40" rx="10"/>
+<text class="d-title" x="380" y="233" text-anchor="middle">Betriebssystem</text>
+<text class="d-sub" x="380" y="249" text-anchor="middle">AWS</text>
+<rect class="d-shadow" x="280" y="265.5" width="200" height="40" rx="10"/>
+<rect class="d-tile" x="280" y="264" width="200" height="40" rx="10"/>
+<text class="d-title" x="380" y="281" text-anchor="middle">Virtualisierung</text>
+<text class="d-sub" x="380" y="297" text-anchor="middle">AWS</text>
+<rect class="d-shadow" x="280" y="313.5" width="200" height="40" rx="10"/>
+<rect class="d-tile" x="280" y="312" width="200" height="40" rx="10"/>
+<text class="d-title" x="380" y="329" text-anchor="middle">Rechenzentren</text>
+<text class="d-sub" x="380" y="345" text-anchor="middle">AWS</text>
+<rect class="d-band d-band-1" x="512" y="16" width="232" height="352" rx="12"/>
+<text class="d-label" x="528" y="40" text-anchor="start">LAMBDA</text>
+<text class="d-meta" x="528" y="56" text-anchor="start">eine Funktion ohne Server</text>
+<rect class="d-shadow" x="528" y="73.5" width="200" height="40" rx="10"/>
+<rect class="d-tile d-tile-accent" x="528" y="72" width="200" height="40" rx="10"/>
+<text class="d-title" x="628" y="89" text-anchor="middle">Daten und Zugriffe</text>
+<text class="d-sub" x="628" y="105" text-anchor="middle">du</text>
+<rect class="d-shadow" x="528" y="121.5" width="200" height="40" rx="10"/>
+<rect class="d-tile d-tile-accent" x="528" y="120" width="200" height="40" rx="10"/>
+<text class="d-title" x="628" y="137" text-anchor="middle">Code der Funktion</text>
+<text class="d-sub" x="628" y="153" text-anchor="middle">du</text>
+<rect class="d-shadow" x="528" y="169.5" width="200" height="40" rx="10"/>
+<rect class="d-tile" x="528" y="168" width="200" height="40" rx="10"/>
+<text class="d-title" x="628" y="185" text-anchor="middle">Laufzeit</text>
+<text class="d-sub" x="628" y="201" text-anchor="middle">AWS</text>
+<rect class="d-shadow" x="528" y="217.5" width="200" height="40" rx="10"/>
+<rect class="d-tile" x="528" y="216" width="200" height="40" rx="10"/>
+<text class="d-title" x="628" y="233" text-anchor="middle">Betriebssystem</text>
+<text class="d-sub" x="628" y="249" text-anchor="middle">AWS</text>
+<rect class="d-shadow" x="528" y="265.5" width="200" height="40" rx="10"/>
+<rect class="d-tile" x="528" y="264" width="200" height="40" rx="10"/>
+<text class="d-title" x="628" y="281" text-anchor="middle">Virtualisierung</text>
+<text class="d-sub" x="628" y="297" text-anchor="middle">AWS</text>
+<rect class="d-shadow" x="528" y="313.5" width="200" height="40" rx="10"/>
+<rect class="d-tile" x="528" y="312" width="200" height="40" rx="10"/>
+<text class="d-title" x="628" y="329" text-anchor="middle">Rechenzentren</text>
+<text class="d-sub" x="628" y="345" text-anchor="middle">AWS</text>
+</svg>

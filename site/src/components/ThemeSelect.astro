@@ -1,0 +1,10 @@
+---
+// Starlight shows the theme select in the header and in the mobile menu. The override puts the field
+// «Dein Kürzel» in front of it, so the field appears in both places and the header stays Starlight's own.
+import Default from '@astrojs/starlight/components/ThemeSelect.astro';
+
+import CodeField from './CodeField.astro';
+---
+
+<CodeField />
+<Default><slot /></Default>

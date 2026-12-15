@@ -1,0 +1,84 @@
+name: site
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Every job writes to the gh-pages branch, so they run one after the other. With queue: max a new
+# run waits behind the others instead of cancelling the one that already waits
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  preview:
+    name: Preview of the pull request
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        if: github.event.action != 'closed'
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: github.event.action != 'closed'
+        with:
+          node-version: "26"
+          cache: pnpm
+      - name: Install with the release age policy
+        if: github.event.action != 'closed'
+        run: pnpm install --frozen-lockfile
+      - name: Build under the preview path
+        if: github.event.action != 'closed'
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+          SITE_BASE: /coe/pr-preview/pr-${{ github.event.pull_request.number }}/
+          # The checkout is the merge commit of GitHub, the footer names the head of the branch instead
+          SITE_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: pnpm --filter ./site run build
+      - uses: rossjrw/pr-preview-action@873417d2df72380da1f3978378fb58560bcde976 # v1.8.2
+        with:
+          source-dir: site/dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          pages-base-url: ndum.github.io/coe
+          action: auto
+
+  deploy:
+    name: Publish the site
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26"
+          cache: pnpm
+      - name: Install with the release age policy
+        run: pnpm install --frozen-lockfile
+      - name: Build
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+        run: pnpm --filter ./site run build
+      - uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          branch: gh-pages
+          folder: site/dist
+          # Keep the previews of open pull requests
+          clean-exclude: pr-preview/
+          force: false
