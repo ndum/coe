@@ -10,8 +10,8 @@ import sys
 import urllib.parse
 from pathlib import Path
 
-# The site lives under /coe/ on GitHub Pages, a build for another path passes its base in SITE_BASE
-BASE = os.environ.get("SITE_BASE", "/coe/")
+# The site lives at the root of its own domain, a build for another path passes its base in SITE_BASE
+BASE = os.environ.get("SITE_BASE", "/")
 SKIPPED = ("http", "mailto", "#_top", "data:")
 ASSETS = (".svg", ".css", ".js", ".png", ".ico", ".xml", ".txt")
 
